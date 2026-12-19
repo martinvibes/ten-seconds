@@ -1,0 +1,21 @@
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# deps and build
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+*.tsbuildinfo
+
+# planning brief (not for the public repo)
+TEN_SECONDS_BRIEF*.md
+
+# os / editor
+.DS_Store
+*.log
+__pycache__/
+.venv/

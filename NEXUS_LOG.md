@@ -1,0 +1,7 @@
+# NEXUS_LOG
+
+One line per session: what was asked, which model served it, what it produced. Work done outside Nexus is logged too, and marked.
+
+| Date | Through Nexus? | What was asked | Model that served it | What it produced |
+|---|---|---|---|---|
+| 2026-12-19 | **No, outside Nexus** (Nexus was only connected at the end) | Stage 1: setup and speed test, then "install and connect Nexus yourself" | Claude Fable 5.2, then Claude Opus 5.5 (Claude Code in the Antigravity IDE, on the builder's Claude login, not routed through Nexus) | Stopped at step 1, as rule 1 requires: Nexus was not installed. Measured: Node v22.23.2, Python 3.13.5, no `ANTHROPIC_API_KEY` in the environment. Then, at the builder's request: installed Nexus CLI v0.12.9 after reading its installer. The first sign-in was refused (`account_suspended`) until the builder claimed the 7-day Nexus Pro pass. Signed in to the builder's Nexus account (key expires 2026-12-26) and ran `nexus claude`; `nexus claude status` shows Connection on, Provider Fireworks, Model auto. Measured end-to-end check: a fresh `claude -p` request was served by `auto[1m]` and returned "ready" in 3.6 s. The Nexus catalog lists `kimi-k3p1-pro-ultrafast` and `deepseek-v4p1-flash-1214-ultrafast`; the brief's DeepSeek ID ends in `1017`. Read-only checks: AfriVal's `eval_open.py` has every option the brief uses and sends the key only to the base URL it is given; 54 open tasks, 18 of them USSD. No repo, no app code, no speed test yet. Clerical: saved the pasted brief as `TEN_SECONDS_BRIEF_V3.md` and started this log. |
