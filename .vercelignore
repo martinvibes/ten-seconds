@@ -8,3 +8,4 @@ reports
 *.tsbuildinfo
 .next
 node_modules
+out

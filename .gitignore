@@ -26,3 +26,4 @@ next-env.d.ts
 # private research notes and reports (not for the public repo)
 research_notes/
 reports/
+out/
