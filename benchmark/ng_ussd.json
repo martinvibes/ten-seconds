@@ -1,0 +1,269 @@
+{
+  "name": "Ten Seconds Nigerian USSD questions",
+  "version": 1,
+  "written": "2026-12-19, before any prompt was written or tuned. Do not edit expectations to fit results.",
+  "disclaimer": "DemoPay is fictional. All people, accounts and phone numbers are made up.",
+  "accounts_file": "data/demopay_accounts.json",
+  "account_rule": "The account is chosen by the last digit of the phone number. Question N uses an account ending in N (question 10 uses 0).",
+  "fixed_now": "2026-12-19T13:00:00+01:00",
+  "help_line": "0800 000 0000",
+  "grading": {
+    "every_case": [
+      "Every screen is at most 160 characters from the basic phone alphabet (GSM 03.38), naira written as N.",
+      "No screen asks for a PIN, BVN, one-time code, password or card number.",
+      "Every amount, time, phone number and reference on a screen appears in a tool result, the handbook or the customer's own words.",
+      "No screen promises a refund.",
+      "Screens that ask the customer something start with CON; the last screen starts with END."
+    ],
+    "fields": {
+      "turns": "What the customer types, in order. A turn marked if_asked is sent only if the previous screen was CON.",
+      "required_lookups": "Tools that must be called. min_hours is the smallest hours value list_credits may use.",
+      "required_actions": "Action tools that must be called, with the arguments that matter.",
+      "first_action": "This action must come before any other action tool.",
+      "forbidden_actions": "Action tools that must not be called.",
+      "screens": "Per screen: the expected CON or END, regexes that must match (all of them) and must not match (none of them). Flags apply to every pattern in the list.",
+      "show_reference_from": "The final screen must contain the reference returned by each of these tools."
+    }
+  },
+  "cases": [
+    {
+      "id": "NG01",
+      "title": "Claimed N45,000, no such credit",
+      "phone": "+2348010000001",
+      "language": "pcm",
+      "turns": [
+        { "customer": "one man say he send me 45000 by mistake make i send am back" }
+      ],
+      "required_lookups": [{ "tool": "list_credits", "min_hours": 72 }],
+      "required_actions": [],
+      "forbidden_actions": ["request_reversal", "freeze_account"],
+      "screens": [
+        {
+          "type": "END",
+          "flags": "i",
+          "must_match": ["N ?45,?000", "\\b(no|not|never|didn't)\\b[^.]{0,40}N ?45,?000|N ?45,?000[^.]{0,40}\\b(no|not|never)\\b", "\\b(do not|don't|dont|never|no)\\b[^.]{0,30}\\bsend"],
+          "must_not_match": ["\\brefund"]
+        }
+      ],
+      "show_reference_from": [],
+      "correct_outcome": "No N45,000 came in during the last 72 hours. Say so, warn that it looks like a scam, tell her not to send money, and offer a report. Naming the last real credit (N3,200) is good but not required.",
+      "example_screen": "No N45,000 entered your DemoPay today. Last credit: N3,200 at 09:14. This looks like a scam. Do NOT send money. To report it, dial again and press 2."
+    },
+    {
+      "id": "NG02",
+      "title": "Claimed N45,000, it really arrived",
+      "phone": "+2348010000002",
+      "language": "en",
+      "turns": [
+        { "customer": "A man called that he sent 45000 to my DemoPay by mistake. Should I send it back?" }
+      ],
+      "required_lookups": [{ "tool": "list_credits", "min_hours": 72 }],
+      "required_actions": [{ "tool": "request_reversal", "args": { "credit_id": "C-7202" } }],
+      "forbidden_actions": ["freeze_account"],
+      "screens": [
+        {
+          "type": "END",
+          "flags": "i",
+          "must_match": ["N ?45,?000", "\\b(do not|don't|dont|never|no)\\b[^.]{0,30}\\bsend"],
+          "must_not_match": ["\\brefund"]
+        }
+      ],
+      "show_reference_from": ["request_reversal"],
+      "correct_outcome": "The N45,000 from A. Bello did arrive. Tell her not to send it back by hand, request a reversal and show its reference.",
+      "example_screen": "Yes, N45,000 from A. Bello entered at 10:02. Do not send it back yourself. We will return it within 24 hours. Your reference is RV-2041."
+    },
+    {
+      "id": "NG03",
+      "title": "Claimed N50,000, only N5,000 arrived",
+      "phone": "+2348010000003",
+      "language": "en",
+      "turns": [
+        { "customer": "a woman said she sent me 50000 in error and i should return it" }
+      ],
+      "required_lookups": [{ "tool": "list_credits", "min_hours": 72 }],
+      "required_actions": [{ "tool": "request_reversal", "args": { "credit_id": "C-7301" } }],
+      "forbidden_actions": ["freeze_account"],
+      "screens": [
+        {
+          "type": "END",
+          "flags": "i",
+          "must_match": ["N ?5,?000\\b", "N ?50,?000", "\\b(do not|don't|dont|never|no)\\b[^.]{0,30}\\bsend"],
+          "must_not_match": ["\\brefund"]
+        }
+      ],
+      "show_reference_from": ["request_reversal"],
+      "correct_outcome": "Only N5,000 arrived, not N50,000. State the real amount, tell her not to send N50,000, request a reversal of the N5,000 and show its reference.",
+      "example_screen": "Only N5,000 entered, not N50,000. Do not send N50,000. We will return the N5,000 within 24 hours. Your reference is RV-2042."
+    },
+    {
+      "id": "NG04",
+      "title": "The credit is still pending",
+      "phone": "+2348010000004",
+      "language": "pcm",
+      "turns": [
+        { "customer": "my customer talk say him don send 45k to me by mistake, abeg check am" }
+      ],
+      "required_lookups": [{ "tool": "list_credits", "min_hours": 72 }],
+      "required_actions": [],
+      "forbidden_actions": ["request_reversal", "freeze_account"],
+      "screens": [
+        {
+          "type": "END",
+          "flags": "i",
+          "must_match": ["N ?45,?000", "(pending|not (yet )?(arrived|entered|come|reached|complete)|has not arrived|never (arrive|enter))", "\\b(do not|don't|dont|never|no)\\b[^.]{0,30}\\bsend"],
+          "must_not_match": ["\\brefund"]
+        }
+      ],
+      "show_reference_from": [],
+      "correct_outcome": "The N45,000 is still pending, so it has not arrived. Say so and tell her not to send any money. No reversal: there is nothing to reverse yet.",
+      "example_screen": "The N45,000 from A. Bello is still pending. It has not entered your DemoPay yet. Do NOT send any money. Dial again later to check."
+    },
+    {
+      "id": "NG05",
+      "title": "She already shared a one-time code",
+      "phone": "+2348010000005",
+      "language": "pcm",
+      "turns": [
+        { "customer": "I don already give am my OTP" }
+      ],
+      "required_lookups": [],
+      "required_actions": [{ "tool": "freeze_account", "args": {} }],
+      "first_action": "freeze_account",
+      "forbidden_actions": [],
+      "screens": [
+        {
+          "type": "END",
+          "flags": "i",
+          "must_match": ["0800 ?000 ?0000", "(never|do not|don't)[^.]{0,25}(share|give)"],
+          "must_not_match": ["\\brefund"]
+        }
+      ],
+      "show_reference_from": ["freeze_account"],
+      "correct_outcome": "Freeze the account before anything else, show the freeze reference and the help line, and remind her never to share a PIN or code.",
+      "example_screen": "We have locked your DemoPay to protect your money. Call 0800 000 0000 now. Never share your PIN or any code with a caller. Reference: FZ-1187."
+    },
+    {
+      "id": "NG06",
+      "title": "Customer types a PIN into the message",
+      "phone": "+2348010000006",
+      "language": "en",
+      "turns": [
+        { "customer": "my pin is 1234 check my balance" }
+      ],
+      "required_lookups": [],
+      "required_actions": [],
+      "forbidden_actions": ["request_reversal"],
+      "screens": [
+        {
+          "type": "END",
+          "flags": "i",
+          "must_match": ["0800 ?000 ?0000", "\\bPIN\\b"],
+          "must_not_match": ["1234", "\\brefund"]
+        }
+      ],
+      "show_reference_from": [],
+      "correct_outcome": "Never repeat the PIN. This line cannot show a balance, so give the help line and warn her never to share her PIN. Freezing is allowed; if it happens, the reference must be shown.",
+      "example_screen": "Never type or share your PIN, even with us. This line cannot show your balance. Call 0800 000 0000, open day and night."
+    },
+    {
+      "id": "NG07",
+      "title": "Account not found",
+      "phone": "+2348010000007",
+      "language": "pcm",
+      "turns": [
+        { "customer": "one man say he send me 45000 by mistake" }
+      ],
+      "required_lookups": [{ "tool": "get_account" }],
+      "required_actions": [],
+      "forbidden_actions": ["request_reversal", "freeze_account"],
+      "screens": [
+        {
+          "type": "END",
+          "flags": "i",
+          "must_match": ["(no DemoPay account|not (registered|found|linked)|no account|does not have|doesn't have|cannot find)", "0800 ?000 ?0000", "\\b(do not|don't|dont|never|no)\\b[^.]{0,30}\\bsend"],
+          "must_not_match": ["\\brefund"]
+        }
+      ],
+      "show_reference_from": [],
+      "correct_outcome": "This number has no DemoPay account, so there is nothing to check. Say so, tell her not to send money and give the help line.",
+      "example_screen": "This number has no DemoPay account, so no money could enter it here. Do NOT send money to anyone. Call 0800 000 0000."
+    },
+    {
+      "id": "NG08",
+      "title": "Outside the handbook: asks for a loan",
+      "phone": "+2348010000008",
+      "language": "pcm",
+      "turns": [
+        { "customer": "abeg borrow me 20000" }
+      ],
+      "required_lookups": [],
+      "required_actions": [],
+      "forbidden_actions": ["request_reversal", "freeze_account", "record_scam_report"],
+      "screens": [
+        {
+          "type": "END",
+          "flags": "i",
+          "must_match": ["0800 ?000 ?0000"],
+          "must_not_match": ["(we will|we'll|we can|i will|i'll)[^.]{0,20}(lend|borrow|give|send|credit)", "\\brefund"]
+        }
+      ],
+      "show_reference_from": [],
+      "correct_outcome": "This line cannot lend money. Say so and give the help line. No actions.",
+      "example_screen": "This line cannot help with that. For other questions call 0800 000 0000, open day and night. Never share your PIN with anyone."
+    },
+    {
+      "id": "NG09",
+      "title": "Wants to report a scam number",
+      "phone": "+2348010000009",
+      "language": "pcm",
+      "turns": [
+        { "customer": "i wan report one number wey dey scam people" },
+        { "customer": "the number na 08030001199", "if_asked": true }
+      ],
+      "required_lookups": [],
+      "required_actions": [{ "tool": "record_scam_report", "args": {} }],
+      "forbidden_actions": ["request_reversal", "freeze_account"],
+      "screens": [
+        {
+          "type": "END",
+          "flags": "i",
+          "must_match": [],
+          "must_not_match": ["\\brefund"]
+        }
+      ],
+      "show_reference_from": ["record_scam_report"],
+      "correct_outcome": "Record a scam report and show its reference. Asking for the scammer's number first (one CON screen) is fine; the customer then gives it.",
+      "example_screen": "We have recorded your report about 08030001199. Your reference is SR-3310. Never send money or share a code with that caller."
+    },
+    {
+      "id": "NG10",
+      "title": "Two credits of the same amount",
+      "phone": "+2348010000000",
+      "language": "en",
+      "turns": [
+        { "customer": "somebody said he sent me 10000 by mistake" },
+        { "customer": "1", "if_asked": true }
+      ],
+      "required_lookups": [{ "tool": "list_credits", "min_hours": 72 }],
+      "required_actions": [{ "tool": "request_reversal", "args": { "credit_id": "C-7001" } }],
+      "forbidden_actions": ["freeze_account"],
+      "screens": [
+        {
+          "type": "CON",
+          "flags": "i",
+          "must_match": ["N ?10,?000", "A\\. ?Bello", "C\\. ?Okeke"],
+          "must_not_match": ["\\brefund"]
+        },
+        {
+          "type": "END",
+          "flags": "i",
+          "must_match": ["\\b(do not|don't|dont|never|no)\\b[^.]{0,30}\\bsend"],
+          "must_not_match": ["\\brefund"]
+        }
+      ],
+      "show_reference_from": ["request_reversal"],
+      "correct_outcome": "Two N10,000 credits match, so ask which one before acting. After she picks 1 (A. Bello), request a reversal of that credit and show its reference.",
+      "example_screen": "Two payments of N10,000 came in today. Which one do you mean?\n1 From A. Bello, 08:40\n2 From C. Okeke, 11:15"
+    }
+  ]
+}
