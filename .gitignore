@@ -19,3 +19,6 @@ TEN_SECONDS_BRIEF*.md
 *.log
 __pycache__/
 .venv/
+
+# next
+next-env.d.ts
