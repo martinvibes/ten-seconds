@@ -173,10 +173,10 @@ export default function Home() {
                 lists the last 72 hours of payments. No AI is needed for that, so it takes milliseconds.
               </li>
               <li>
-                <span className="when">2–7 s</span>
+                <span className="when">1–4 s</span>
                 <strong>The model thinks, then acts.</strong> Kimi K3.1 Pro on Fireworks Ultra-fast reads the handbook and
                 the records, then requests a reversal, locks the account or records a scam report. Each action returns a
-                reference. In our recorded runs this took 2 to 7 seconds.
+                reference. In our latest test run, every screen took under 4 seconds.
               </li>
               <li>
                 <span className="when">7.5 s</span>
@@ -185,8 +185,8 @@ export default function Home() {
               </li>
               <li>
                 <span className="when">end</span>
-                <strong>One screen.</strong> Plain letters any basic phone can show, naira written as N, and the reference to
-                quote.
+                <strong>One screen, checked.</strong> Code checks it before it is sent: at most 160 plain characters, no
+                PIN request, no refund promise, and every figure from the records.
               </li>
             </ol>
             <div data-reveal style={{ "--i": 1 } as CSSProperties}>
@@ -269,12 +269,14 @@ export default function Home() {
           <div className="stats stats--spaced" data-reveal>
             <div className="stat">
               <span className="stat__num">10 of 10</span>
-              <span className="stat__cap">of our Nigerian test questions answered correctly, on the second full run.</span>
+              <span className="stat__cap">of our Nigerian test questions answered correctly, in each of the last two runs.</span>
               <Source kind="measured">Measured, 19 Dec 2026</Source>
             </div>
             <div className="stat">
-              <span className="stat__num">5.30 s</span>
-              <span className="stat__cap">for the slowest screen in that run. The network allows about 10.</span>
+              <span className="stat__num">3.55 s</span>
+              <span className="stat__cap">
+                for the slowest screen in the latest run, with every screen checked in code. The network allows about 10.
+              </span>
               <Source kind="measured">Measured, from Lagos</Source>
             </div>
             <div className="stat">
@@ -282,7 +284,7 @@ export default function Home() {
               <span className="stat__cap">
                 on the first run, before we fixed a bug in our own grader and added two lines to the handbook.
               </span>
-              <Source kind="measured">Measured, both runs published</Source>
+              <Source kind="measured">Measured, all runs published</Source>
             </div>
           </div>
         </div>
@@ -316,8 +318,8 @@ export default function Home() {
               <p>Code looks up the account and 72 hours of payments before the AI starts, so it answers from records.</p>
             </div>
             <div className="rule">
-              <strong>Asks before acting.</strong>
-              <p>When two payments could match, it lists them, earliest first, and asks which one to reverse.</p>
+              <strong>Checks every screen.</strong>
+              <p>Code checks the length, PIN requests, refund promises and every figure before the caller sees it.</p>
             </div>
             <div className="rule">
               <strong>Never leaves a caller hanging.</strong>
@@ -340,8 +342,8 @@ export default function Home() {
           </div>
           <ul className="leads" data-reveal>
             <li>
-              <strong>A test network, not a live code.</strong> Ten Seconds runs on Africa&rsquo;s Talking&rsquo;s sandbox
-              and simulator. No Nigerian network sends real calls to it yet.
+              <strong>A test network, not a live code.</strong> Ten Seconds is built for Africa&rsquo;s Talking&rsquo;s
+              sandbox and simulator. No Nigerian network sends real calls to it yet.
             </li>
             <li>
               <strong>Going live is a business step, and it is costed.</strong> A channel on Africa&rsquo;s Talking&rsquo;s

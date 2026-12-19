@@ -16,6 +16,8 @@ export type ChatRequest = {
   model: string;
   messages: ChatMessage[];
   tools?: readonly unknown[];
+  /** "none" stops the model calling tools, for a call that must only write text. */
+  toolChoice?: "auto" | "none";
   /** Same value for every call in one USSD session, so the prompt cache is reused. */
   sessionId?: string;
   maxTokens?: number;
@@ -90,6 +92,7 @@ export async function chatStream(req: ChatRequest, opts: ChatOptions): Promise<M
     max_tokens: req.maxTokens ?? 4096,
   };
   if (req.tools && req.tools.length) body.tools = req.tools;
+  if (req.toolChoice) body.tool_choice = req.toolChoice;
   if (req.temperature !== undefined) body.temperature = req.temperature;
   if (req.reasoningEffort) body.reasoning_effort = req.reasoningEffort;
   if (req.responseFormat) body.response_format = req.responseFormat;

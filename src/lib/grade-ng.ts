@@ -1,6 +1,7 @@
 // Grades one run of a question from benchmark/ng_ussd.json, using the rules
 // written in that file before any prompt existed.
 
+import { asksForSecret } from "./checks";
 import { ACTION_TOOLS } from "./demopay";
 import { unsupportedFigures } from "./figures";
 import { gsm7Length, isGsm7 } from "./gsm7";
@@ -28,16 +29,6 @@ export type Transcript = {
   screens: string[];
   tools: { name: string; args: Record<string, unknown>; result: Record<string, unknown>; by: "code" | "model" }[];
 };
-
-const SECRET = /\b(pin|bvn|otp|one[- ]time (?:pass)?code|code|password|card number|card details)\b/i;
-const ASK = /\b(send|give|enter|type|share|tell|provide|confirm|input|reply with)\b/i;
-const NEGATION = /\b(never|not|don't|dont|no one|nobody|avoid)\b/i;
-
-function asksForSecret(body: string): boolean {
-  return body
-    .split(/(?<=[.!?\n])\s*/)
-    .some((sentence) => SECRET.test(sentence) && ASK.test(sentence) && !NEGATION.test(sentence));
-}
 
 export function gradeCase(c: NgCase, t: Transcript): { passed: boolean; failures: string[] } {
   const failures: string[] = [];

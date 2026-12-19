@@ -9,9 +9,9 @@ const MODEL = "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast";
 type Script = Partial<ModelCall> | ((req: ChatRequest) => Promise<ModelCall>);
 
 function scripted(script: Script[]) {
-  const requests: { sessionId?: string; messages: ChatMessage[] }[] = [];
+  const requests: { sessionId?: string; toolChoice?: string; messages: ChatMessage[] }[] = [];
   const llm: LlmCaller = async (req) => {
-    requests.push({ sessionId: req.sessionId, messages: JSON.parse(JSON.stringify(req.messages)) });
+    requests.push({ sessionId: req.sessionId, toolChoice: req.toolChoice, messages: JSON.parse(JSON.stringify(req.messages)) });
     const step = script[Math.min(requests.length - 1, script.length - 1)];
     if (typeof step === "function") return step(req);
     return {
@@ -188,3 +188,77 @@ describe("answerTurn", () => {
     expect(seen.length).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe("screen checks", () => {
+  const GOOD = "END No N45,000 entered your DemoPay. Do not send money.";
+  const LONG = `END No N45,000 entered your DemoPay in the last 72 hours. ${"Do not send any money to anyone who calls you about it. ".repeat(3)}`.trim();
+  const reversal = {
+    toolCalls: [{ id: "r1", type: "function" as const, function: { name: "request_reversal", arguments: '{"credit_id":"C-7202"}' } }],
+  };
+  const NGOZI_LONG =
+    "END Do not send it back by hand. We will return N45,000 to A. Bello within 24 hours. Ref RV-6295. " +
+    "If anyone calls you again about this money, do not send anything and call our help line on 0800 000 0000.";
+  const ngozi = { phone: "+2348010000002", userText: "someone sent me 45000 by mistake, should I send it back?" };
+
+  it("checks a good screen once and sends it as written", async () => {
+    const { llm, requests } = scripted([{ content: GOOD }]);
+    const r = await turn({ llm });
+    expect(requests).toHaveLength(1);
+    expect(r.reply).toBe(GOOD);
+    expect(r.steps.some((s) => s.kind === "check" && /checked the screen/i.test(s.label))).toBe(true);
+  });
+
+  it("asks the model once to rewrite a screen that breaks a rule, with tools switched off", async () => {
+    const { llm, requests } = scripted([{ content: LONG }, { content: GOOD }]);
+    const r = await turn({ llm });
+    expect(requests).toHaveLength(2);
+    expect(requests[1].toolChoice).toBe("none");
+    const note = requests[1].messages[requests[1].messages.length - 1];
+    expect(note.role).toBe("user");
+    expect(note.content).toMatch(/not from the caller/i);
+    expect(r.reply).toBe(GOOD);
+    expect(r.calls.map((c) => c.purpose)).toEqual(["think", "repair"]);
+    // The note and the broken draft stay out of the session's history.
+    expect(JSON.stringify(r.history)).not.toMatch(/not from the caller/i);
+    expect(r.history[r.history.length - 1]).toMatchObject({ role: "assistant", content: GOOD });
+  });
+
+  it("names a made-up amount in the rewrite note", async () => {
+    const { llm, requests } = scripted([{ content: "END We will return N50,000 within 24 hours." }, { content: GOOD }]);
+    const r = await turn({ llm });
+    expect(requests[1].messages[requests[1].messages.length - 1].content).toContain("N50,000");
+    expect(r.outcome).toBe("answered");
+  });
+
+  it("sends the safe answer when the rewrite still asks for a PIN", async () => {
+    const { llm } = scripted([{ content: "END To check, send your PIN now." }, { content: "END Please enter your PIN to continue." }]);
+    const r = await turn({ llm });
+    expect(r.reply).toBe(FIXED_SCREENS.fallback);
+    expect(r.outcome).toBe("fallback");
+    expect(r.reason).toMatch(/secret/);
+  });
+
+  it("trims a final screen that is still too long, keeping the reference", async () => {
+    const { llm } = scripted([reversal, { content: NGOZI_LONG }, { content: NGOZI_LONG }]);
+    const r = await turn({ llm, ...ngozi });
+    expect(r.outcome).toBe("answered");
+    expect(r.reply).toBe("END Do not send it back by hand. We will return N45,000 to A. Bello within 24 hours. Ref RV-6295.");
+    expect(r.steps.some((s) => /trimmed/i.test(s.label))).toBe(true);
+  });
+
+  it("skips the rewrite when too little time is left", async () => {
+    const { llm, requests } = scripted([reversal, { content: NGOZI_LONG }]);
+    const r = await turn({ llm, ...ngozi, deadlineMs: 1500 });
+    expect(requests).toHaveLength(2);
+    expect(r.reply).toBe("END Do not send it back by hand. We will return N45,000 to A. Bello within 24 hours. Ref RV-6295.");
+  });
+
+  it("never trims a question screen: it sends the safe answer instead", async () => {
+    const longQuestion = `CON ${"Which payment do you mean, the first one or the second one that came in today? ".repeat(3)}`.trim();
+    const { llm } = scripted([{ content: longQuestion }, { content: longQuestion }]);
+    const r = await turn({ llm });
+    expect(r.outcome).toBe("fallback");
+    expect(r.reason).toMatch(/length/);
+  });
+});
+

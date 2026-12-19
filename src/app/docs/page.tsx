@@ -63,7 +63,7 @@ function Label({ kind }: { kind: "measured" | "published" | "set" }) {
 }
 
 export default function DocsPage() {
-  const [run1, run2] = loadNgRuns();
+  const [run1, run2, run3] = loadNgRuns();
   const rows = accounts.accounts as unknown as Record<string, AccountRow>;
   const digits = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
   const code = USSD_CODE || "*384*…#";
@@ -349,8 +349,11 @@ export default function DocsPage() {
                     </td>
                   </tr>
                   <tr>
-                    <td className="r">2–7 s</td>
-                    <td>The model thinks, calls tools if it needs to act, and writes the screen.</td>
+                    <td className="r">1–4 s</td>
+                    <td>
+                      The model thinks, calls tools if it needs to act, and writes the screen. Code checks the screen. In
+                      our latest test run, every screen took under 4 seconds.
+                    </td>
                     <td>
                       <Label kind="measured" />
                     </td>
@@ -371,7 +374,10 @@ export default function DocsPage() {
                   </tr>
                   <tr>
                     <td className="r">about 10 s</td>
-                    <td>The network stops waiting.</td>
+                    <td>
+                      The network stops waiting. Source:{" "}
+                      <a href={SOURCES.tenSecondRule.url}>HelloDuty, quoting Africa&rsquo;s Talking</a>.
+                    </td>
                     <td>
                       <Label kind="published" />
                     </td>
@@ -407,7 +413,7 @@ export default function DocsPage() {
           <section className="doc-section" id="engine">
             <h2>Inside the engine</h2>
             <p>
-              Every question goes through the same five steps, in <code>src/lib/engine.ts</code>. Each step is timed and
+              Every question goes through the same six steps, in <code>src/lib/engine.ts</code>. Each step is timed and
               logged, and the website phone shows them as they happen.
             </p>
             <ol className="steps steps--plain">
@@ -428,6 +434,13 @@ export default function DocsPage() {
                 <strong>Write one screen.</strong> The reply is split into <code>CON</code> or <code>END</code> and its
                 text. The text is turned into letters every basic phone can show (GSM 03.38): curly quotes, accents and
                 emoji become plain characters.
+              </li>
+              <li>
+                <strong>Check the screen.</strong> Code checks it before the caller sees it: at most 160 characters, no
+                request for a PIN or code, no refund promise, and every amount, time, phone number and reference found in
+                the records or the caller&rsquo;s own words. A screen that breaks a rule goes back to the model once, with
+                a note saying what is wrong and with tools switched off. A final screen that is only too long can lose
+                closing sentences, never the reference. Anything else gets the safe answer.
               </li>
               <li>
                 <strong>Never throw.</strong> Any error or timeout becomes the safe answer, and the reason is logged.
@@ -579,6 +592,10 @@ export default function DocsPage() {
                 <strong>The 72-hour check always runs</strong> before the model answers.
               </li>
               <li>
+                <strong>Every screen is checked before it is sent:</strong> one screen long, no request for a PIN or code,
+                no refund promise, and no figure that is not in the records or the caller&rsquo;s words.
+              </li>
+              <li>
                 <strong>The caller is never left hanging:</strong> a holding screen at {seconds(HOLD_AFTER_MS)}, a hard stop
                 at {seconds(HARD_LIMIT_MS)}, and the safe answer on any failure.
               </li>
@@ -596,15 +613,14 @@ export default function DocsPage() {
             </ul>
             <h3 className="h3">Kept by the model, checked by our tests</h3>
             <ul className="dash">
-              <li>Never ask for a PIN, BVN, one-time code, password or card number.</li>
-              <li>Never promise a refund. A reversal is not a refund.</li>
-              <li>At most 160 characters a screen.</li>
-              <li>Every figure on the screen comes from the records.</li>
+              <li>Pick the right action for the records: a reversal, a lock, a report, or none.</li>
               <li>When two payments could match, ask which one before acting.</li>
+              <li>Write plain words, with the most important fact first.</li>
             </ul>
             <p>
-              Our grader fails a test run if any screen breaks one of these. Today these rules live in the handbook, not in
-              code that checks each screen before it is sent.
+              Code cannot judge these, so our grader checks them on every test run, along with every rule above. The
+              screen checks are a safety net: in our third test run all 12 screens passed them first time, so no screen
+              needed a rewrite.
             </p>
           </section>
 
@@ -684,12 +700,12 @@ export default function DocsPage() {
                   <tr>
                     <th>Case</th>
                     <th>Question</th>
-                    <th className="r">{run2.label}</th>
+                    <th className="r">{run3.label}</th>
                     <th className="r">Seconds</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {run2.results.map((r) => (
+                  {run3.results.map((r) => (
                     <tr key={r.id}>
                       <td className="mono">{r.id}</td>
                       <td>{r.title}</td>
@@ -701,12 +717,17 @@ export default function DocsPage() {
               </table>
             </div>
             <p>
-              <Label kind="measured" /> {run2.label}: <strong>{run2.passed} of 10 passed</strong>. The slowest screen took{" "}
-              <strong>{run2.slowestSeconds.toFixed(2)} s</strong>. Two numbers in a row mean two screens: a question, then
+              <Label kind="measured" /> {run3.label}, the first with every screen checked in code:{" "}
+              <strong>{run3.passed} of 10 passed</strong>, and the slowest screen took{" "}
+              <strong>{run3.slowestSeconds.toFixed(2)} s</strong>. Two numbers in a row mean two screens: a question, then
               the caller&rsquo;s reply.
             </p>
             <p>
-              <Label kind="measured" /> {run1.label}, earlier the same day: <strong>{run1.passed} of 10 passed</strong>, and
+              <Label kind="measured" /> {run2.label}: <strong>{run2.passed} of 10 passed</strong>, slowest screen{" "}
+              {run2.slowestSeconds.toFixed(2)} s.
+            </p>
+            <p>
+              <Label kind="measured" /> {run1.label}, the first of the day: <strong>{run1.passed} of 10 passed</strong>, and
               one question needed the holding screen. The two failures, and what we changed:
             </p>
             <ul className="dash">
@@ -723,7 +744,7 @@ export default function DocsPage() {
               </li>
             </ul>
             <p>
-              Ten questions, one run each, is a check, not a benchmark. Both runs&rsquo; raw files are in{" "}
+              Ten questions, one run each, is a check, not a benchmark. All three runs&rsquo; raw files are in{" "}
               <code>benchmark/results/stage2/</code>.
             </p>
 
@@ -739,43 +760,65 @@ export default function DocsPage() {
                   <tr>
                     <th>Model and setting</th>
                     <th className="r">Passed</th>
-                    <th className="r">Median s a screen</th>
+                    <th className="r">Median</th>
                     <th className="r">Over 10 s</th>
                     <th>Label</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Kimi K3.1 Pro, Fireworks Ultra-fast, default thinking</td>
+                    <td>
+                      Kimi K3.1 Pro
+                      <br />
+                      <span className="small">Fireworks Ultra-fast, default thinking</span>
+                    </td>
                     <td className="r">12 of 18</td>
-                    <td className="r">5.0</td>
+                    <td className="r">5.0 s</td>
                     <td className="r">1 of 18</td>
                     <td>
                       <Label kind="measured" />
                     </td>
                   </tr>
                   <tr>
-                    <td>DeepSeek V4.1 Flash 1214, Fireworks Ultra-fast, default thinking</td>
+                    <td>
+                      DeepSeek V4.1 Flash 1214
+                      <br />
+                      <span className="small">Fireworks Ultra-fast, default thinking</span>
+                    </td>
                     <td className="r">12 of 18</td>
-                    <td className="r">4.3</td>
+                    <td className="r">4.3 s</td>
                     <td className="r">0 of 18</td>
                     <td>
                       <Label kind="measured" />
                     </td>
                   </tr>
                   <tr>
-                    <td>Kimi K3.1 Pro, normal speed, max thinking (another provider)</td>
-                    <td className="r">9 of 9 test-half USSD tasks, every run</td>
-                    <td className="r">26.3</td>
+                    <td>
+                      Kimi K3.1 Pro
+                      <br />
+                      <span className="small">Another provider, normal speed, max thinking</span>
+                    </td>
+                    <td className="r">
+                      9 of 9
+                      <span className="small cell-note">test half, every run</span>
+                    </td>
+                    <td className="r">26.3 s</td>
                     <td className="r">54 of 54</td>
                     <td>
                       <Label kind="published" />
                     </td>
                   </tr>
                   <tr>
-                    <td>DeepSeek V4.1 Flash, normal speed, high thinking (another provider)</td>
-                    <td className="r">8 of 9 test-half USSD tasks, every run</td>
-                    <td className="r">6.6</td>
+                    <td>
+                      DeepSeek V4.1 Flash
+                      <br />
+                      <span className="small">Another provider, normal speed, high thinking</span>
+                    </td>
+                    <td className="r">
+                      8 of 9
+                      <span className="small cell-note">test half, every run</span>
+                    </td>
+                    <td className="r">6.6 s</td>
                     <td className="r">6 of 54</td>
                     <td>
                       <Label kind="published" />
@@ -851,7 +894,7 @@ export default function DocsPage() {
             <h2>Limits</h2>
             <ul className="dash">
               <li>
-                <strong>A test network, not a live code.</strong> Ten Seconds runs on Africa&rsquo;s Talking&rsquo;s
+                <strong>A test network, not a live code.</strong> Ten Seconds is built for Africa&rsquo;s Talking&rsquo;s
                 sandbox. No Nigerian network sends real calls to it.
               </li>
               <li>
@@ -869,9 +912,9 @@ export default function DocsPage() {
                 <a href={SOURCES.nccUssd.url}>NCC</a>
               </li>
               <li>
-                <strong>Speed varies.</strong> In our second test run the model&rsquo;s first token came back in a median
-                of 1.0 second. In the run that made the recorded calls, it took 1.4 to 4.9 seconds, mostly over 3, and two
-                of the four calls needed the holding screen. <Label kind="measured" />
+                <strong>Speed varies.</strong> In our second and third test runs the model&rsquo;s first token came back
+                in a median of 1.0 second. In the recorded calls on the home page it took from 1.0 to 6.5 seconds, and the
+                slowest call needed two holding screens. <Label kind="measured" />
               </li>
               <li>
                 <strong>English and Pidgin only.</strong> Hausa, Yoruba and Igbo are not supported yet.
@@ -911,7 +954,7 @@ export default function DocsPage() {
             <details>
               <summary>Is this live on a real network?</summary>
               <p>
-                No. It runs on Africa&rsquo;s Talking&rsquo;s free sandbox, which you reach through their simulator. Going
+                No. It is built for Africa&rsquo;s Talking&rsquo;s free sandbox, which you reach through their simulator. Going
                 live costs money and needs a registered company. See <a href="#limits">Limits</a>.
               </p>
             </details>
@@ -936,6 +979,14 @@ export default function DocsPage() {
                 At {seconds(HOLD_AFTER_MS)} the caller gets the holding screen while the work carries on. If there is still
                 no answer, or anything fails, the caller gets the safe answer: do not send money, try again, or call the
                 help line.
+              </p>
+            </details>
+            <details>
+              <summary>What stops the AI from making up a number?</summary>
+              <p>
+                Code checks every amount, time, phone number and reference on the screen against the records and the
+                caller&rsquo;s own words before it is sent. A figure from nowhere sends the screen back for one rewrite.
+                If it still fails, the caller gets the safe answer instead.
               </p>
             </details>
             <details>

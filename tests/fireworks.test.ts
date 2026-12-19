@@ -117,6 +117,19 @@ describe("chatStream", () => {
     expect(body.tools).toEqual([{ type: "function" }]);
   });
 
+  it("sends tool_choice only when one is asked for", async () => {
+    const asked = fakeFetch(TEXT_STREAM);
+    await chatStream(
+      { ...base, messages: [{ role: "user", content: "hi" }], tools: [{ type: "function" }], toolChoice: "none" },
+      { apiKey: "k", fetchImpl: asked.fn },
+    );
+    expect(JSON.parse(String(asked.calls[0].init.body)).tool_choice).toBe("none");
+
+    const plain = fakeFetch(TEXT_STREAM);
+    await chatStream({ ...base, messages: [{ role: "user", content: "hi" }] }, { apiKey: "k", fetchImpl: plain.fn });
+    expect(JSON.parse(String(plain.calls[0].init.body))).not.toHaveProperty("tool_choice");
+  });
+
   it("throws a ModelError with the status when the API refuses", async () => {
     const { fn } = fakeFetch('{"error":{"message":"forbidden"}}', { status: 403 });
     const p = chatStream({ ...base, messages: [{ role: "user", content: "hi" }] }, { apiKey: "k", fetchImpl: fn });

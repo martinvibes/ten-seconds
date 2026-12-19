@@ -20,6 +20,7 @@ export type NgRun = { file: string; label: string; results: CaseResult[]; passed
 const RUNS = [
   { file: "ng-2026-12-19T10-31-35-316Z.jsonl", label: "Run 1" },
   { file: "ng-2026-12-19T12-37-19-235Z.jsonl", label: "Run 2" },
+  { file: "ng-2026-12-19T14-05-45-958Z.jsonl", label: "Run 3" },
 ];
 
 type Row = {

@@ -1,6 +1,7 @@
 // The answer engine: look up, think, act, draft. Every step is timed and logged.
 // It never throws: if anything fails or time runs out, the reply is the safe fallback.
 
+import { checkScreen, repairNote, trimToScreen } from "./checks";
 import { DEMOPAY_TOOLS, runTool, type ToolResult } from "./demopay";
 import type { ChatMessage, ChatRequest, ModelCall, ToolCall, Usage } from "./fireworks";
 import { toPhoneText } from "./gsm7";
@@ -63,6 +64,8 @@ export type TurnResult = {
 
 const MAX_MODEL_CALLS = 4;
 const DEFAULT_DEADLINE_MS = 40_000;
+/** Ask for a rewrite only when at least this much of the deadline is left. */
+const REWRITE_MIN_MS = 3_000;
 
 class TurnTimeout extends Error {
   constructor() {
@@ -252,9 +255,92 @@ export async function answerTurn(input: TurnInput): Promise<TurnResult> {
     if (draft === null) return fallback("the model kept calling tools without answering");
     if (!draft) return fallback("the model returned an empty reply");
 
-    const parsed = parseReply(draft);
-    const type = parsed.type ?? "END";
-    const reply = `${type} ${toPhoneText(parsed.body)}`;
+    // Check the screen before the caller sees it: one screen long, no PIN request,
+    // no refund promise, and every figure taken from the records or the caller's words.
+    const evidence = () => [
+      SYSTEM_PROMPT,
+      ...Object.values(FIXED_SCREENS),
+      ...conversation.filter((m) => m.role === "user" || m.role === "tool").map((m) => m.content),
+    ];
+    const toScreen = (text: string) => {
+      const parsed = parseReply(text);
+      return { type: parsed.type ?? "END", body: toPhoneText(parsed.body) };
+    };
+    const rules = (list: { rule: string }[]) => list.map((p) => p.rule).join(", ");
+
+    let screen = toScreen(draft);
+    let problems = checkScreen(screen.body, evidence());
+    {
+      const t = elapsed();
+      addStep({
+        label: problems.length ? `Checked the screen: broke ${rules(problems)}` : "Checked the screen",
+        kind: "check",
+        startMs: t,
+        endMs: t,
+        detail: problems.length
+          ? problems.map((p) => `${p.rule}: ${p.detail}`).join("; ")
+          : "one screen, figures from the records, no PIN request, no refund promise",
+      });
+    }
+
+    // One rewrite, if there is time. The note and the broken draft stay out of the history.
+    if (problems.length && (input.deadlineMs ?? DEFAULT_DEADLINE_MS) - elapsed() >= REWRITE_MIN_MS) {
+      const t0 = elapsed();
+      const call = await input.llm({
+        model: input.model,
+        messages: [{ role: "system", content: SYSTEM_PROMPT }, ...conversation, { role: "user", content: repairNote(problems) }],
+        tools: DEMOPAY_TOOLS,
+        toolChoice: "none",
+        sessionId: input.sessionId,
+        maxTokens: 2048,
+        temperature: 1,
+        signal,
+      });
+      const t1 = elapsed();
+      calls.push({
+        purpose: "repair",
+        model: input.model,
+        servedModel: call.servedModel,
+        ttftMs: call.ttftMs,
+        totalMs: call.totalMs,
+        usage: call.usage,
+        finishReason: call.finishReason,
+      });
+      const text = call.toolCalls.length ? "" : call.content.trim();
+      const detail = shortModel(call.servedModel, input.model);
+      if (text) {
+        screen = toScreen(text);
+        problems = checkScreen(screen.body, evidence());
+        addStep({
+          label: problems.length ? `Rewrote the screen, still broke ${rules(problems)}` : "Rewrote the screen to keep the rules",
+          kind: "model",
+          startMs: t0,
+          endMs: t1,
+          detail,
+        });
+      } else {
+        addStep({ label: "Rewrite came back empty", kind: "model", startMs: t0, endMs: t1, detail });
+      }
+    }
+
+    // A final screen that is only too long can lose closing sentences, never the reference.
+    if (problems.length && problems.every((p) => p.rule === "length") && screen.type === "END") {
+      const refs = tools.map((t) => t.result.reference).filter((r): r is string => typeof r === "string");
+      const trimmed = trimToScreen(screen.body, refs);
+      if (trimmed) {
+        const t = elapsed();
+        addStep({ label: "Trimmed the screen to fit", kind: "check", startMs: t, endMs: t });
+        screen = { ...screen, body: trimmed };
+        problems = checkScreen(trimmed, evidence());
+      }
+    }
+
+    if (problems.length) {
+      conversation.pop();
+      return fallback(`the screen broke a rule: ${rules(problems)}`);
+    }
+
+    const reply = `${screen.type} ${screen.body}`;
     // Keep what the caller actually saw, so the next turn starts from the real screen.
     conversation[conversation.length - 1] = {
       ...(conversation[conversation.length - 1] as Extract<ChatMessage, { role: "assistant" }>),
