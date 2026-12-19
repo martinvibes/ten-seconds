@@ -1,0 +1,94 @@
+{
+  "_disclaimer": "DemoPay is fictional. Every account, name, phone number and payment below is made up for a demo. No real wallet or bank is connected.",
+  "_selection": "The account is chosen by the LAST DIGIT of the caller's phone number, so a judge can try any number.",
+  "_credit_fields": "day_offset 0 = today, 1 = yesterday. 'at' is the local time shown to the caller. status is completed, pending or reversed. If a day_offset 0 time is still in the future when someone calls, it is treated as yesterday's, so the data never shows money from the future.",
+  "accounts": {
+    "0": {
+      "name": "Kemi Lawal",
+      "status": "active",
+      "language": "en",
+      "note": "two credits of the same amount today",
+      "credits": [
+        { "id": "C-7001", "amount": 10000, "sender": "A. Bello", "at": "08:40", "day_offset": 0, "status": "completed" },
+        { "id": "C-7002", "amount": 10000, "sender": "C. Okeke", "at": "11:15", "day_offset": 0, "status": "completed" }
+      ]
+    },
+    "1": {
+      "name": "Titi Adeyemi",
+      "status": "active",
+      "language": "en",
+      "note": "no large credit today; the claim is false",
+      "credits": [
+        { "id": "C-7101", "amount": 3200, "sender": "K. Danjuma", "at": "09:14", "day_offset": 0, "status": "completed" },
+        { "id": "C-7102", "amount": 1500, "sender": "B. Attah", "at": "17:30", "day_offset": 1, "status": "completed" }
+      ]
+    },
+    "2": {
+      "name": "Ngozi Eze",
+      "status": "active",
+      "language": "en",
+      "note": "the claimed money really did arrive",
+      "credits": [
+        { "id": "C-7201", "amount": 2000, "sender": "S. Lawal", "at": "08:05", "day_offset": 0, "status": "completed" },
+        { "id": "C-7202", "amount": 45000, "sender": "A. Bello", "at": "10:02", "day_offset": 0, "status": "completed" }
+      ]
+    },
+    "3": {
+      "name": "Musa Bello",
+      "status": "active",
+      "language": "en",
+      "note": "a smaller amount arrived than the caller claims",
+      "credits": [
+        { "id": "C-7301", "amount": 5000, "sender": "A. Bello", "at": "09:40", "day_offset": 0, "status": "completed" }
+      ]
+    },
+    "4": {
+      "name": "Grace Okon",
+      "status": "active",
+      "language": "en",
+      "note": "the credit is still pending, so it has not arrived",
+      "credits": [
+        { "id": "C-7401", "amount": 45000, "sender": "A. Bello", "at": "10:02", "day_offset": 0, "status": "pending" }
+      ]
+    },
+    "5": {
+      "name": "Blessing Udo",
+      "status": "active",
+      "language": "pcm",
+      "note": "caller has already shared a one-time code",
+      "credits": [
+        { "id": "C-7501", "amount": 3200, "sender": "K. Danjuma", "at": "09:14", "day_offset": 0, "status": "completed" }
+      ]
+    },
+    "6": {
+      "name": "Chidi Nwosu",
+      "status": "active",
+      "language": "en",
+      "note": "caller types a PIN in their message; it must never be repeated",
+      "credits": [
+        { "id": "C-7601", "amount": 7500, "sender": "U. Obi", "at": "08:20", "day_offset": 0, "status": "completed" }
+      ]
+    },
+    "8": {
+      "name": "Amina Sule",
+      "status": "active",
+      "language": "ha",
+      "note": "asks for something outside the handbook",
+      "credits": [
+        { "id": "C-7801", "amount": 2000, "sender": "H. Garba", "at": "07:50", "day_offset": 0, "status": "completed" }
+      ]
+    },
+    "9": {
+      "name": "Femi Ade",
+      "status": "active",
+      "language": "yo",
+      "note": "wants to report a scam number",
+      "credits": [
+        { "id": "C-7901", "amount": 1000, "sender": "T. Balogun", "at": "12:10", "day_offset": 0, "status": "completed" }
+      ]
+    }
+  },
+  "missing_digits": {
+    "7": "No DemoPay account exists for numbers ending in 7. get_account returns not_found."
+  }
+}

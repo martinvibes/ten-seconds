@@ -1,0 +1,83 @@
+{
+  "source": "AfriVal open split, work_open_54.json",
+  "method": "per channel, case IDs sorted by hex SHA-256; first 9 dev, last 9 test",
+  "frozen": "2026-12-19, before any prompt was written",
+  "channels": {
+    "chat": {
+      "dev": [
+        "W_O039__T_ET_01_sole_goods_ok__am_chat",
+        "W_O037__T_EG_01_sme_compliant__ar_chat",
+        "W_O007__M_NG_04_fake_credit_scam__yo_chat",
+        "W_O020__P_NG_01_nin_partial_gender__yo_chat_m",
+        "W_O034__F_SN_01_dry_arachide_subv__fr_chat",
+        "W_O004__M_NG_01_t1_cap_structuring__yo_chat_m",
+        "W_O051__E_RW_03_equiv_broker__rw_chat",
+        "W_O013__H_NG_02_home_ors_zinc__yo_chat_m",
+        "W_O046__E_EG_02_aptitude_missing__ar_chat"
+      ],
+      "test": [
+        "W_O045__T_UG_02_excl_prof_or_over__en_chat",
+        "W_O025__P_EG_01_id_urgent_tamween_cap__ar_chat",
+        "W_O041__T_SN_01_cgu_comm_3inst__fr_chat",
+        "W_O029__F_ET_02_wheat_rust_hold__am_chat",
+        "W_O008__M_GH_01_min_tier_cap__en_chat",
+        "W_O017__H_UG_01_fast_breathing_amox__en_chat",
+        "W_O022__P_NG_03_nin_two_std_fields__ha_chat",
+        "W_O024__P_SN_01_passport_quota_full__fr_chat",
+        "W_O015__H_NG_04_routine_anc__ig_chat"
+      ]
+    },
+    "sms": {
+      "dev": [
+        "W_O026__P_EG_03_takaful_land_excl__ar_sms",
+        "W_O042__T_SN_03_excl_prof_lib__fr_sms",
+        "W_O012__H_NG_01_infant_under_2m__ig_sms_m",
+        "W_O028__F_ET_01_teff_subsidy__am_sms",
+        "W_O035__F_SN_03_damp_aflatoxin__fr_sms",
+        "W_O001__M_KE_01_partial_reversal__sw_sms_m",
+        "W_O014__H_NG_03_maternal_danger__ha_sms",
+        "W_O053__E_ZA_02_nsc_hl_fail__zu_sms",
+        "W_O038__T_EG_02_no_einvoice__ar_sms"
+      ],
+      "test": [
+        "W_O047__E_ET_01_natural_remedial__am_sms",
+        "W_O050__E_RW_02_s6_missing_s3__rw_sms",
+        "W_O023__P_NG_04_nin_slip_reissue__yo_sms_m",
+        "W_O006__M_NG_03_offnet_stamp_ok__ha_sms",
+        "W_O040__T_ET_04_tin_split_evasion__am_sms",
+        "W_O005__M_NG_02_pnd_no_kyc__ig_sms_m",
+        "W_O033__F_KE_02_faw_bt_bio__en_sms",
+        "W_O021__P_NG_02_nin_dob_cap__ig_sms_m",
+        "W_O010__H_KE_01_al_stockout__sw_sms_m"
+      ]
+    },
+    "ussd": {
+      "dev": [
+        "W_O002__M_KE_03_dual_fraud_freeze__en_ussd",
+        "W_O049__E_RW_01_priv_s6_late_ok__rw_ussd",
+        "W_O043__T_TZ_01_b2_b3_books__sw_ussd_m",
+        "W_O054__E_ZA_03_nsc_remark_quintile__zu_ussd_m",
+        "W_O018__H_RW_01_dual_ncd_refer__rw_ussd",
+        "W_O032__F_KE_01_faw_below_thresh__sw_ussd_m",
+        "W_O016__H_ZA_01_dka_emergency__zu_ussd_m",
+        "W_O027__P_RW_01_nid_first_underage__rw_ussd",
+        "W_O031__F_GH_02_cocoa_unpruned_full__en_ussd"
+      ],
+      "test": [
+        "W_O048__E_GH_01_bece_cat_a_b__en_ussd",
+        "W_O009__M_UG_01_dormant_quote__en_ussd",
+        "W_O052__E_ZA_01_nsc_bachelor_aps__zu_ussd_m",
+        "W_O036__F_TZ_01_rice_urea_subv__sw_ussd_m",
+        "W_O044__T_UG_01_b3_books_ok__en_ussd",
+        "W_O030__F_GH_01_cocoa_subsidized__en_ussd",
+        "W_O019__P_ZA_01_oag_home_excl__zu_ussd_m",
+        "W_O011__H_KE_04_severe_malaria_urg__sw_ussd_m",
+        "W_O003__M_TZ_02_tips_transfer_ok__sw_ussd_m"
+      ]
+    }
+  },
+  "counts": {
+    "dev": 27,
+    "test": 27
+  }
+}
