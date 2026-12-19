@@ -16,6 +16,7 @@ export const FIXED_SCREENS = {
   outside:
     `END This line cannot help with that. For other questions call ${HELP_LINE}, ` +
     "open day and night. Never share your PIN with anyone.",
+  ended: "END This session has ended. Dial again to ask another question.",
 } as const;
 
 export type ReplyType = "CON" | "END";
