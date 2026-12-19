@@ -30,6 +30,18 @@ export type WebPhoneOptions = {
   pollEveryMs?: number;
   hardLimitMs?: number;
   now?: () => Date;
+  /**
+   * The left phone of the race: the same model at normal speed, with no holding
+   * screen. The request waits for the answer, so the page can show when it came
+   * back, after the network would have given up.
+   */
+  normalSpeed?: {
+    makeRunTurn: (onStep: (step: Step) => void) => RunTurn;
+    /** How long one request waits for the model. */
+    waitMs: number;
+    perIpPer10Min?: number;
+    perDay?: number;
+  };
 };
 
 const TEN_MINUTES = 600;
@@ -70,13 +82,20 @@ export async function respondToWebPhone(request: Request, opts: WebPhoneOptions)
     return json({ error: "This phone only answers the Ten Seconds website." }, 403, cors);
   }
 
-  let body: { sessionId?: unknown; phoneNumber?: unknown; text?: unknown };
+  let body: { sessionId?: unknown; phoneNumber?: unknown; text?: unknown; speed?: unknown };
   try {
     body = (await request.json()) as typeof body;
   } catch {
     return json({ error: "Send JSON with sessionId, phoneNumber and text." }, 400, cors);
   }
-  const { sessionId, phoneNumber, text } = body ?? {};
+  const { sessionId, phoneNumber, text, speed } = body ?? {};
+  if (speed !== undefined && speed !== "normal") {
+    return json({ error: 'speed must be "normal", or left out for Ten Seconds on Ultra-fast.' }, 400, cors);
+  }
+  const normal = speed === "normal" ? opts.normalSpeed : undefined;
+  if (speed === "normal" && !normal) {
+    return json({ error: "This server does not run the normal-speed phone." }, 400, cors);
+  }
   if (typeof sessionId !== "string" || !SESSION_ID.test(sessionId)) {
     return json({ error: "sessionId must look like web-<8 to 64 letters, digits or dashes>." }, 400, cors);
   }
@@ -97,6 +116,16 @@ export async function respondToWebPhone(request: Request, opts: WebPhoneOptions)
   const perDay = await bump(opts.store, `web:day:${now.toISOString().slice(0, 10)}`, ONE_DAY);
   if (perDay > (opts.perDay ?? 3000)) {
     return json({ error: "The demo has reached today's limit. Try again tomorrow, or watch the recorded calls." }, 429, cors);
+  }
+  if (normal) {
+    const raceIp = await bump(opts.store, `web:normal:ip:${ip}:${bucket}`, TEN_MINUTES);
+    if (raceIp > (normal.perIpPer10Min ?? 4)) {
+      return json({ error: "That is the most races one connection can run in 10 minutes. The recorded race shows the real thing." }, 429, cors);
+    }
+    const raceDay = await bump(opts.store, `web:normal:day:${now.toISOString().slice(0, 10)}`, ONE_DAY);
+    if (raceDay > (normal.perDay ?? 300)) {
+      return json({ error: "The race has reached today's limit. The recorded race shows the real thing." }, 429, cors);
+    }
   }
 
   const encoder = new TextEncoder();
@@ -122,17 +151,19 @@ export async function respondToWebPhone(request: Request, opts: WebPhoneOptions)
   };
 
   const started = Date.now();
+  const onStep = (step: Step) => send({ type: "step", step });
   const deps = {
     store: opts.store,
-    runTurn: opts.makeRunTurn((step) => send({ type: "step", step })),
+    runTurn: normal ? normal.makeRunTurn(onStep) : opts.makeRunTurn(onStep),
     waitUntil: opts.waitUntil,
-    holdAfterMs: opts.holdAfterMs,
+    // The normal-speed phone has no holding screen: it waits for the answer.
+    holdAfterMs: normal ? normal.waitMs : opts.holdAfterMs,
     pollEveryMs: opts.pollEveryMs,
     now: opts.now,
   };
   let timer: ReturnType<typeof setTimeout> | undefined;
   const hardStop = new Promise<"timeout">((resolve) => {
-    timer = setTimeout(() => resolve("timeout"), opts.hardLimitMs ?? HARD_LIMIT_MS);
+    timer = setTimeout(() => resolve("timeout"), normal ? normal.waitMs + 2_000 : (opts.hardLimitMs ?? HARD_LIMIT_MS));
   });
   const work = Promise.race([
     handleUssd({ sessionId, serviceCode: "web", phoneNumber, text }, deps),

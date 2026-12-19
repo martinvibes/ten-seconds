@@ -92,6 +92,59 @@ describe("respondToWebPhone", () => {
     expect(res.status).toBe(400);
   });
 
+  describe("the race's normal-speed phone", () => {
+    function raceOptions(over: Partial<NonNullable<WebPhoneOptions["normalSpeed"]>> = {}) {
+      let normalRuns = 0;
+      const normalSpeed: NonNullable<WebPhoneOptions["normalSpeed"]> = {
+        makeRunTurn: (onStep) => async () => {
+          normalRuns++;
+          onStep({ label: "Thought and wrote the reply", kind: "model", startMs: 0, endMs: 150 });
+          await new Promise((r) => setTimeout(r, 150));
+          return { reply: "END No N45,000 entered your DemoPay.", outcome: "answered", history: [], steps: [], tools: [], calls: [], redacted: [], totalMs: 150 } as TurnResult;
+        },
+        waitMs: 2_000,
+        ...over,
+      };
+      // The Ultra-fast phone would show its holding screen after 20 ms.
+      const base = options({ normalSpeed, holdAfterMs: 20 });
+      return { ...base, normalRuns: () => normalRuns };
+    }
+
+    it("runs its own model and waits for the answer instead of sending the holding screen", async () => {
+      const { opts, modelRuns, normalRuns } = raceOptions();
+      const res = await respondToWebPhone(post({ sessionId: "web-race0001", phoneNumber: CALLER, text: "someone sent me 45000", speed: "normal" }), opts);
+      const all = await events(res);
+      expect(all.at(-1)).toMatchObject({ type: "screen", reply: "END No N45,000 entered your DemoPay.", kind: "answer" });
+      expect(normalRuns()).toBe(1);
+      expect(modelRuns()).toBe(0);
+    });
+
+    it("has a tighter limit of its own, because each run holds a server for longer", async () => {
+      const { opts } = raceOptions({ perIpPer10Min: 1 });
+      const ok = await respondToWebPhone(post({ sessionId: "web-race0002", phoneNumber: CALLER, text: "hi", speed: "normal" }), opts);
+      expect(ok.status).toBe(200);
+      await ok.text();
+      const res = await respondToWebPhone(post({ sessionId: "web-race0003", phoneNumber: CALLER, text: "hi", speed: "normal" }), opts);
+      expect(res.status).toBe(429);
+      expect((await res.json()).error).toMatch(/race/);
+      const fast = await respondToWebPhone(post({ sessionId: "web-race0004", phoneNumber: CALLER, text: "" }), opts);
+      expect(fast.status).toBe(200);
+    });
+
+    it("is refused when the server has no normal-speed phone", async () => {
+      const { opts, modelRuns } = options();
+      const res = await respondToWebPhone(post({ sessionId: "web-race0005", phoneNumber: CALLER, text: "hi", speed: "normal" }), opts);
+      expect(res.status).toBe(400);
+      expect(modelRuns()).toBe(0);
+    });
+
+    it("rejects a speed it does not know", async () => {
+      const { opts } = raceOptions();
+      const res = await respondToWebPhone(post({ sessionId: "web-race0006", phoneNumber: CALLER, text: "hi", speed: "warp" }), opts);
+      expect(res.status).toBe(400);
+    });
+  });
+
   it("slows down one visitor who sends too many requests, and says when to try again", async () => {
     const { opts } = options({ perIpPer10Min: 2 });
     for (let i = 0; i < 2; i++) {

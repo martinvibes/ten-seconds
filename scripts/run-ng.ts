@@ -3,8 +3,12 @@
 //   FIREWORKS_API_KEY="$(nexus key export)" npm run ng
 //   FIREWORKS_API_KEY="$(nexus key export)" npm run ng -- --case NG01 --delay 20
 //
+//   Same model at normal speed, waiting for every answer (no holding screen):
+//   FIREWORKS_API_KEY="$(nexus key export)" npm run ng -- --model accounts/fireworks/models/kimi-k3p1-pro --hold 120000 --deadline 110000
+//
 // Options: --case NG01,NG02  --delay <seconds before the model starts>  --hold <ms>
-//          --model <id>  --press-after <ms the caller takes to press 1>  --real-now  --no-save
+//          --model <id>  --deadline <ms the whole turn may take>
+//          --press-after <ms the caller takes to press 1>  --real-now  --no-save
 
 import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
 import { gradeCase, type NgCase, type Transcript } from "../src/lib/grade-ng";
@@ -33,12 +37,14 @@ async function main() {
   const delayMs = option("delay") ? Number(option("delay")) * 1000 : undefined;
   const holdAfterMs = option("hold") ? Number(option("hold")) : HOLD_AFTER_MS;
   const pressAfterMs = option("press-after") ? Number(option("press-after")) : 2000;
+  const deadlineMs = option("deadline") ? Number(option("deadline")) : undefined;
   const now = flag("real-now") ? () => new Date() : () => new Date(file.fixed_now);
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const outPath = `benchmark/results/stage2/ng-${stamp}${delayMs ? `-delay${delayMs / 1000}s` : ""}.jsonl`;
+  const modelTag = model === MODELS.thinker ? "" : `-${model.split("/").pop()}`;
+  const outPath = `benchmark/results/stage2/ng-${stamp}${modelTag}${delayMs ? `-delay${delayMs / 1000}s` : ""}.jsonl`;
   if (!flag("no-save")) mkdirSync("benchmark/results/stage2", { recursive: true });
 
-  console.log(`Model: ${model}`);
+  console.log(`Model: ${model}${deadlineMs ? `, turn deadline ${secs(deadlineMs)}` : ""}`);
   console.log(`Holding screen after ${secs(holdAfterMs)}${delayMs ? `, forced delay ${secs(delayMs)}` : ""}`);
   console.log(`Clock: ${flag("real-now") ? "real time" : file.fixed_now}\n`);
 
@@ -50,7 +56,7 @@ async function main() {
     const background: Promise<unknown>[] = [];
     const deps = {
       store,
-      runTurn: makeRunTurn({ apiKey, model, forceDelayMs: delayMs }),
+      runTurn: makeRunTurn({ apiKey, model, forceDelayMs: delayMs, deadlineMs }),
       waitUntil: (p: Promise<unknown>) => void background.push(p),
       holdAfterMs,
       now,
@@ -111,7 +117,7 @@ async function main() {
     console.log(grade.passed ? "  PASS" : `  FAIL\n    - ${grade.failures.join("\n    - ")}`);
     console.log();
     if (!flag("no-save")) {
-      const row = { id: c.id, model, delayMs, holdAfterMs, passed: grade.passed, failures: grade.failures, requests, turns };
+      const row = { id: c.id, model, delayMs, holdAfterMs, deadlineMs, passed: grade.passed, failures: grade.failures, requests, turns };
       appendFileSync(outPath, JSON.stringify(row) + "\n");
     }
   }

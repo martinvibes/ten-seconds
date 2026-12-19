@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import recorded from "../content/recorded-calls.json";
 import { API_BASE, USSD_CODE } from "../content/site";
 import { DEMO_CALLERS, displayNumber } from "../lib/demo-callers";
-import type { PhoneEvent } from "../lib/web-phone";
+import { readEvents, sleep, splitReply } from "./phone-stream";
 import { Ruler, type RulerMark } from "./Ruler";
 
 type Screen =
@@ -18,31 +18,6 @@ type TraceItem = { atMs: number; label: string; detail?: string; final?: boolean
 type RecordedCall = (typeof recorded.calls)[number];
 
 const NETWORK_ERROR = "Connection problem or invalid MMI code.";
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
-
-function splitReply(reply: string): { open: boolean; body: string } {
-  const m = /^\s*(CON|END)\s+([\s\S]*)$/.exec(reply);
-  return m ? { open: m[1] === "CON", body: m[2] } : { open: false, body: reply };
-}
-
-async function* readEvents(res: Response): AsyncGenerator<PhoneEvent> {
-  const reader = res.body!.getReader();
-  const decoder = new TextDecoder();
-  let buffer = "";
-  for (;;) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    let cut = buffer.indexOf("\n");
-    while (cut >= 0) {
-      const line = buffer.slice(0, cut).trim();
-      buffer = buffer.slice(cut + 1);
-      if (line) yield JSON.parse(line) as PhoneEvent;
-      cut = buffer.indexOf("\n");
-    }
-  }
-  if (buffer.trim()) yield JSON.parse(buffer) as PhoneEvent;
-}
 
 function lagosClock(): string {
   return new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit" }).format(new Date());

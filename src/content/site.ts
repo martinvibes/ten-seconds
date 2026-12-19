@@ -9,6 +9,13 @@ export const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "";
 /** The Africa's Talking sandbox code, once the channel exists. */
 export const USSD_CODE = process.env.NEXT_PUBLIC_USSD_CODE ?? "";
 
+/** What Africa's Talking shows the caller when the callback gives no proper answer in time (SOURCES.atFailed). */
+export const AT_FAILED_MESSAGE =
+  "Dear customer, the network is experiencing technical problems and your request was not processed. Please try again later";
+
+/** About how long the network waits for each answer (SOURCES.tenSecondRule). */
+export const NETWORK_LIMIT_MS = 10_000;
+
 export const SOURCES = {
   somic: {
     name: "GSMA, The State of Mobile Internet Connectivity 2026",

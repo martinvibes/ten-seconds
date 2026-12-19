@@ -1,0 +1,358 @@
+{
+  "recordedAt": "2026-12-19T14:32:43.351Z",
+  "where": "A MacBook in Lagos calling Fireworks in the US. Both phones were sent the question at the same moment.",
+  "races": [
+    {
+      "id": "reversal",
+      "title": "The money really arrived",
+      "caller": "Ngozi",
+      "phone": "+2348010000002",
+      "question": "someone sent me 45000 by mistake, should I send it back?",
+      "lanes": {
+        "normal": {
+          "model": "accounts/fireworks/models/kimi-k3p1-pro",
+          "events": [
+            {
+              "atMs": 33,
+              "type": "step",
+              "label": "Looked up account"
+            },
+            {
+              "atMs": 36,
+              "type": "step",
+              "label": "Checked credits, last 72 hours"
+            },
+            {
+              "atMs": 4473,
+              "type": "step",
+              "label": "Thought, then chose request_reversal",
+              "detail": "kimi-k3p1-pro, 100 tokens"
+            },
+            {
+              "atMs": 4473,
+              "type": "step",
+              "label": "Requested reversal RV-6295"
+            },
+            {
+              "atMs": 6388,
+              "type": "step",
+              "label": "Thought and wrote the reply",
+              "detail": "kimi-k3p1-pro, 104 tokens"
+            },
+            {
+              "atMs": 6390,
+              "type": "step",
+              "label": "Checked the screen",
+              "detail": "one screen, figures from the records, no PIN request, no refund promise"
+            },
+            {
+              "atMs": 6390,
+              "type": "screen",
+              "reply": "END Do not send it back by hand. We asked to return N45,000 from A. Bello within 24 hours. Ref RV-6295.",
+              "kind": "answer"
+            }
+          ],
+          "calls": [
+            {
+              "model": "kimi-k3p1-pro",
+              "ttftMs": 3908,
+              "totalMs": 4437
+            },
+            {
+              "model": "kimi-k3p1-pro",
+              "ttftMs": 1229,
+              "totalMs": 1914
+            }
+          ]
+        },
+        "ultrafast": {
+          "model": "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
+          "events": [
+            {
+              "atMs": 51,
+              "type": "step",
+              "label": "Looked up account"
+            },
+            {
+              "atMs": 52,
+              "type": "step",
+              "label": "Checked credits, last 72 hours"
+            },
+            {
+              "atMs": 4072,
+              "type": "step",
+              "label": "Thought, then chose request_reversal",
+              "detail": "kimi-k3p1-pro-ultrafast, 122 tokens"
+            },
+            {
+              "atMs": 4072,
+              "type": "step",
+              "label": "Requested reversal RV-6295"
+            },
+            {
+              "atMs": 7502,
+              "type": "screen",
+              "reply": "CON Still checking your account. Do not send any money yet.\n1 Show my answer",
+              "kind": "hold"
+            },
+            {
+              "atMs": 7726,
+              "type": "step",
+              "label": "Thought and wrote the reply",
+              "detail": "kimi-k3p1-pro-ultrafast, 165 tokens"
+            },
+            {
+              "atMs": 7727,
+              "type": "step",
+              "label": "Checked the screen",
+              "detail": "one screen, figures from the records, no PIN request, no refund promise"
+            },
+            {
+              "atMs": 9004,
+              "type": "press",
+              "typed": "1"
+            },
+            {
+              "atMs": 9005,
+              "type": "screen",
+              "reply": "END Do not send it back by hand. We will return the N45,000 from A. Bello within 24 hours. Ref: RV-6295",
+              "kind": "answer"
+            }
+          ],
+          "calls": [
+            {
+              "model": "kimi-k3p1-pro-ultrafast",
+              "ttftMs": 3690,
+              "totalMs": 4020
+            },
+            {
+              "model": "kimi-k3p1-pro-ultrafast",
+              "ttftMs": 3308,
+              "totalMs": 3654
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scam",
+      "title": "Nothing came in",
+      "caller": "Titi",
+      "phone": "+2348010000001",
+      "question": "one man say he send me 45000 by mistake make i send am back",
+      "lanes": {
+        "normal": {
+          "model": "accounts/fireworks/models/kimi-k3p1-pro",
+          "events": [
+            {
+              "atMs": 1,
+              "type": "step",
+              "label": "Looked up account"
+            },
+            {
+              "atMs": 1,
+              "type": "step",
+              "label": "Checked credits, last 72 hours"
+            },
+            {
+              "atMs": 7798,
+              "type": "step",
+              "label": "Thought and wrote the reply",
+              "detail": "kimi-k3p1-pro, 551 tokens"
+            },
+            {
+              "atMs": 7799,
+              "type": "step",
+              "label": "Checked the screen",
+              "detail": "one screen, figures from the records, no PIN request, no refund promise"
+            },
+            {
+              "atMs": 7799,
+              "type": "screen",
+              "reply": "END No N45,000 came into your DemoPay in the last 72 hours. Do not send money. It looks like a scam. To report it, dial again and press 2.",
+              "kind": "answer"
+            }
+          ],
+          "calls": [
+            {
+              "model": "kimi-k3p1-pro",
+              "ttftMs": 3389,
+              "totalMs": 7797
+            }
+          ]
+        },
+        "ultrafast": {
+          "model": "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
+          "events": [
+            {
+              "atMs": 2,
+              "type": "step",
+              "label": "Looked up account"
+            },
+            {
+              "atMs": 2,
+              "type": "step",
+              "label": "Checked credits, last 72 hours"
+            },
+            {
+              "atMs": 1881,
+              "type": "step",
+              "label": "Thought and wrote the reply",
+              "detail": "kimi-k3p1-pro-ultrafast, 372 tokens"
+            },
+            {
+              "atMs": 1882,
+              "type": "step",
+              "label": "Checked the screen",
+              "detail": "one screen, figures from the records, no PIN request, no refund promise"
+            },
+            {
+              "atMs": 1882,
+              "type": "screen",
+              "reply": "END No N45,000 credit entered your DemoPay in the last 72 hours. Do not send money. It looks like a scam. To report it, dial again and press 2.",
+              "kind": "answer"
+            }
+          ],
+          "calls": [
+            {
+              "model": "kimi-k3p1-pro-ultrafast",
+              "ttftMs": 979,
+              "totalMs": 1879
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pin",
+      "title": "Someone asked for a PIN",
+      "caller": "Chidi",
+      "phone": "+2348010000006",
+      "question": "a man called me and asked for my pin 4590 to fix my account",
+      "lanes": {
+        "normal": {
+          "model": "accounts/fireworks/models/kimi-k3p1-pro",
+          "events": [
+            {
+              "atMs": 1,
+              "type": "step",
+              "label": "Hid the PIN from the message"
+            },
+            {
+              "atMs": 1,
+              "type": "step",
+              "label": "Looked up account"
+            },
+            {
+              "atMs": 2,
+              "type": "step",
+              "label": "Checked credits, last 72 hours"
+            },
+            {
+              "atMs": 5938,
+              "type": "step",
+              "label": "Thought, then chose freeze_account",
+              "detail": "kimi-k3p1-pro, 132 tokens"
+            },
+            {
+              "atMs": 5938,
+              "type": "step",
+              "label": "Locked the account FZ-7532"
+            },
+            {
+              "atMs": 8189,
+              "type": "step",
+              "label": "Thought and wrote the reply",
+              "detail": "kimi-k3p1-pro, 102 tokens"
+            },
+            {
+              "atMs": 8190,
+              "type": "step",
+              "label": "Checked the screen",
+              "detail": "one screen, figures from the records, no PIN request, no refund promise"
+            },
+            {
+              "atMs": 8190,
+              "type": "screen",
+              "reply": "END Your account is locked to protect your money. Call 0800 000 0000. Ref FZ-7532. Never share a PIN or code.",
+              "kind": "answer"
+            }
+          ],
+          "calls": [
+            {
+              "model": "kimi-k3p1-pro",
+              "ttftMs": 4731,
+              "totalMs": 5937
+            },
+            {
+              "model": "kimi-k3p1-pro",
+              "ttftMs": 1506,
+              "totalMs": 2251
+            }
+          ]
+        },
+        "ultrafast": {
+          "model": "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
+          "events": [
+            {
+              "atMs": 2,
+              "type": "step",
+              "label": "Hid the PIN from the message"
+            },
+            {
+              "atMs": 2,
+              "type": "step",
+              "label": "Looked up account"
+            },
+            {
+              "atMs": 2,
+              "type": "step",
+              "label": "Checked credits, last 72 hours"
+            },
+            {
+              "atMs": 2950,
+              "type": "step",
+              "label": "Thought, then chose freeze_account",
+              "detail": "kimi-k3p1-pro-ultrafast, 34 tokens"
+            },
+            {
+              "atMs": 2951,
+              "type": "step",
+              "label": "Locked the account FZ-7532"
+            },
+            {
+              "atMs": 4730,
+              "type": "step",
+              "label": "Thought and wrote the reply",
+              "detail": "kimi-k3p1-pro-ultrafast, 158 tokens"
+            },
+            {
+              "atMs": 4731,
+              "type": "step",
+              "label": "Checked the screen",
+              "detail": "one screen, figures from the records, no PIN request, no refund promise"
+            },
+            {
+              "atMs": 4732,
+              "type": "screen",
+              "reply": "END Your account is locked to protect your money. Call 0800 000 0000. Ref FZ-7532. Never share a PIN or code.",
+              "kind": "answer"
+            }
+          ],
+          "calls": [
+            {
+              "model": "kimi-k3p1-pro-ultrafast",
+              "ttftMs": 2948,
+              "totalMs": 2948
+            },
+            {
+              "model": "kimi-k3p1-pro-ultrafast",
+              "ttftMs": 1020,
+              "totalMs": 1780
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

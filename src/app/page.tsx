@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight } from "../components/Logo";
 import { PhoneDemo } from "../components/PhoneDemo";
+import { RaceDemo } from "../components/RaceDemo";
 import { SOURCES, SPEED } from "../content/site";
 
 function Source({ kind, href, children }: { kind: "measured" | "published"; href?: string; children: ReactNode }) {
@@ -225,10 +226,29 @@ export default function Home() {
               </span>
             </h2>
             <p className="lede">
-              In AfriVal&rsquo;s published runs, Kimi K3.1 Pro passed all 9 USSD tasks in the test half, three times out of
-              three. But its median was 26.3 seconds a screen. On Fireworks Ultra-fast we measured 5.0.
+              Race them. Same question, same model, same thinking, sent to both phones at the same moment. The left phone
+              runs Kimi K3.1 Pro at normal speed with no holding screen, so you can see when the network would give up.
+              The right phone is Ten Seconds on Fireworks Ultra-fast.
             </p>
           </div>
+
+          <RaceDemo />
+
+          <p className="small race-foot">
+            Speed varies from call to call. In the first recorded race, Ultra-fast was slow to start: its first token took
+            3.7 s, then 3.3 s, where it usually takes about 1 s. The holding screen went out at 7.5 s, and the answer was
+            there when the caller pressed 1. Across our 10 test questions, the same model at normal speed took a median of
+            9.2 s a screen and went past 10 s on 4 of 12 screens. On Ultra-fast the median was 2.8 s.{" "}
+            <Source kind="measured">Measured, 19 Dec 2026, from Lagos</Source>
+          </p>
+
+          <h3 className="h3 results-sub" data-reveal>
+            On AfriVal&rsquo;s 18 USSD tasks
+          </h3>
+          <p className="lede" data-reveal>
+            In AfriVal&rsquo;s published runs, Kimi K3.1 Pro passed all 9 USSD tasks in the test half, three times out of
+            three. But with max thinking its median was 26.3 seconds a screen. On Fireworks Ultra-fast we measured 5.0.
+          </p>
 
           <div className="speed" data-reveal role="table" aria-label="Seconds a screen in AfriVal's USSD tasks, median">
             {SPEED.map((s, i) => {
@@ -268,21 +288,25 @@ export default function Home() {
 
           <div className="stats stats--spaced" data-reveal>
             <div className="stat">
-              <span className="stat__num">10 of 10</span>
-              <span className="stat__cap">of our Nigerian test questions answered correctly, in each of the last two runs.</span>
-              <Source kind="measured">Measured, 19 Dec 2026</Source>
-            </div>
-            <div className="stat">
-              <span className="stat__num">3.55 s</span>
+              <span className="stat__num">2.8 s</span>
               <span className="stat__cap">
-                for the slowest screen in the latest run, with every screen checked in code. The network allows about 10.
+                median a screen on Ultra-fast, across our 10 Nigerian test questions. The slowest took 3.55 s, with every
+                screen checked in code.
               </span>
-              <Source kind="measured">Measured, from Lagos</Source>
+              <Source kind="measured">Measured, 19 Dec 2026, from Lagos</Source>
             </div>
             <div className="stat">
-              <span className="stat__num">8 of 10</span>
+              <span className="stat__num">9.2 s</span>
               <span className="stat__cap">
-                on the first run, before we fixed a bug in our own grader and added two lines to the handbook.
+                median for the same model at normal speed, on the same questions. 4 of its 12 screens took longer than 10 s.
+              </span>
+              <Source kind="measured">Measured, 19 Dec 2026, from Lagos</Source>
+            </div>
+            <div className="stat">
+              <span className="stat__num">10 of 10</span>
+              <span className="stat__cap">
+                answered correctly in each of the last two Ultra-fast runs. The first run scored 8, before we fixed our own
+                grader and added two lines to the handbook.
               </span>
               <Source kind="measured">Measured, all runs published</Source>
             </div>
