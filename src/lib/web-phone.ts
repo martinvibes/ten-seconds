@@ -9,15 +9,9 @@ import type { Store } from "./store";
 import { handleUssd, type RunTurn, type UssdOutcome } from "./ussd";
 import { HARD_LIMIT_MS, MAX_TEXT_CHARS } from "./ussd-http";
 
-/** The made-up callers a visitor can pick. Their numbers decide which DemoPay account answers. */
-export const DEMO_CALLERS = [
-  { phone: "+2348010000001", name: "Titi", situation: "Nothing came in" },
-  { phone: "+2348010000002", name: "Ngozi", situation: "N45,000 really arrived" },
-  { phone: "+2348010000003", name: "Musa", situation: "A smaller amount came in" },
-  { phone: "+2348010000004", name: "Grace", situation: "The payment is still pending" },
-  { phone: "+2348010000000", name: "Kemi", situation: "Two payments of the same amount" },
-  { phone: "+2348010000007", name: "Tunde", situation: "No DemoPay account" },
-] as const;
+import { DEMO_CALLERS } from "./demo-callers";
+
+export { DEMO_CALLERS };
 
 export type PhoneEvent =
   | { type: "step"; step: Step }

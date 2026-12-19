@@ -1,0 +1,365 @@
+{
+  "recordedAt": "2026-12-19T13:19:13.612Z",
+  "where": "A MacBook in Lagos calling Fireworks in the US. The deployed app runs in the US, so these times are on the slow side.",
+  "model": "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
+  "calls": [
+    {
+      "id": "scam",
+      "title": "Nothing came in",
+      "caller": "Titi",
+      "phone": "+2348010000001",
+      "screens": [
+        {
+          "typed": null,
+          "reply": "CON DemoPay demo help. Type your question in your own words, or reply:\n1 Did this money enter?\n2 Report a scam\n3 Change language",
+          "kind": "menu",
+          "elapsedMs": 0,
+          "steps": [],
+          "calls": []
+        },
+        {
+          "typed": "one man say he send me 45000 by mistake make i send am back",
+          "reply": "END No N45,000 entered your DemoPay in the last 72 hours. It looks like a scam. Do not send money. To report it, dial again and press 2.",
+          "kind": "answer",
+          "elapsedMs": 5434,
+          "steps": [
+            {
+              "atMs": 39,
+              "step": {
+                "label": "Looked up account",
+                "kind": "lookup",
+                "startMs": 38.267499999999984,
+                "endMs": 38.28437499999998
+              }
+            },
+            {
+              "atMs": 42,
+              "step": {
+                "label": "Checked credits, last 72 hours",
+                "kind": "lookup",
+                "startMs": 38.43787499999999,
+                "endMs": 42.056625
+              }
+            },
+            {
+              "atMs": 5433,
+              "step": {
+                "label": "Thought and wrote the reply",
+                "kind": "model",
+                "startMs": 42.08329199999997,
+                "endMs": 5432.687542,
+                "detail": "kimi-k3p1-pro-ultrafast, 301 tokens"
+              }
+            }
+          ],
+          "calls": [
+            {
+              "model": "kimi-k3p1-pro-ultrafast",
+              "ttftMs": 4896,
+              "totalMs": 5390
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reversal",
+      "title": "The money really arrived",
+      "caller": "Ngozi",
+      "phone": "+2348010000002",
+      "screens": [
+        {
+          "typed": null,
+          "reply": "CON DemoPay demo help. Type your question in your own words, or reply:\n1 Did this money enter?\n2 Report a scam\n3 Change language",
+          "kind": "menu",
+          "elapsedMs": 0,
+          "steps": [],
+          "calls": []
+        },
+        {
+          "typed": "someone sent me 45000 by mistake, should I send it back?",
+          "reply": "CON Still checking your account. Do not send any money yet.\n1 Show my answer",
+          "kind": "hold",
+          "elapsedMs": 7501,
+          "steps": [
+            {
+              "atMs": 0,
+              "step": {
+                "label": "Looked up account",
+                "kind": "lookup",
+                "startMs": 0.2559579999997368,
+                "endMs": 0.25945799999954033
+              }
+            },
+            {
+              "atMs": 1,
+              "step": {
+                "label": "Checked credits, last 72 hours",
+                "kind": "lookup",
+                "startMs": 0.2697909999997137,
+                "endMs": 0.4284159999997428
+              }
+            },
+            {
+              "atMs": 5949,
+              "step": {
+                "label": "Thought, then chose request_reversal",
+                "kind": "model",
+                "startMs": 0.43829100000039034,
+                "endMs": 5949.108875000001,
+                "detail": "kimi-k3p1-pro-ultrafast, 113 tokens"
+              }
+            },
+            {
+              "atMs": 5950,
+              "step": {
+                "label": "Requested reversal RV-6295",
+                "kind": "action",
+                "startMs": 5949.156040999999,
+                "endMs": 5949.466541000001
+              }
+            },
+            {
+              "atMs": 10118,
+              "step": {
+                "label": "Thought and wrote the reply",
+                "kind": "model",
+                "startMs": 5949.483458,
+                "endMs": 10117.680499999999,
+                "detail": "kimi-k3p1-pro-ultrafast, 102 tokens"
+              }
+            }
+          ],
+          "calls": []
+        },
+        {
+          "typed": "1",
+          "reply": "END Do not send it back by hand. We will return N45,000 to A. Bello within 24 hours. Reference: RV-6295.",
+          "kind": "answer",
+          "elapsedMs": 2617,
+          "steps": [],
+          "calls": [
+            {
+              "model": "kimi-k3p1-pro-ultrafast",
+              "ttftMs": 4158,
+              "totalMs": 5949
+            },
+            {
+              "model": "kimi-k3p1-pro-ultrafast",
+              "ttftMs": 3769,
+              "totalMs": 4168
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-payments",
+      "title": "Two payments of the same amount",
+      "caller": "Kemi",
+      "phone": "+2348010000000",
+      "screens": [
+        {
+          "typed": null,
+          "reply": "CON DemoPay demo help. Type your question in your own words, or reply:\n1 Did this money enter?\n2 Report a scam\n3 Change language",
+          "kind": "menu",
+          "elapsedMs": 0,
+          "steps": [],
+          "calls": []
+        },
+        {
+          "typed": "somebody said he sent me 10000 by mistake",
+          "reply": "CON Two N10,000 payments came in. Which one?\n1 From A. Bello, 08:40\n2 From C. Okeke, 11:15",
+          "kind": "answer",
+          "elapsedMs": 7176,
+          "steps": [
+            {
+              "atMs": 1,
+              "step": {
+                "label": "Looked up account",
+                "kind": "lookup",
+                "startMs": 1.0478340000008757,
+                "endMs": 1.0530420000013692
+              }
+            },
+            {
+              "atMs": 1,
+              "step": {
+                "label": "Checked credits, last 72 hours",
+                "kind": "lookup",
+                "startMs": 1.0635420000016893,
+                "endMs": 1.2457920000015292
+              }
+            },
+            {
+              "atMs": 7176,
+              "step": {
+                "label": "Thought and wrote the reply",
+                "kind": "model",
+                "startMs": 1.2600840000013704,
+                "endMs": 7175.983042,
+                "detail": "kimi-k3p1-pro-ultrafast, 254 tokens"
+              }
+            }
+          ],
+          "calls": [
+            {
+              "model": "kimi-k3p1-pro-ultrafast",
+              "ttftMs": 4164,
+              "totalMs": 7175
+            }
+          ]
+        },
+        {
+          "typed": "1",
+          "reply": "CON Still checking your account. Do not send any money yet.\n1 Show my answer",
+          "kind": "hold",
+          "elapsedMs": 7501,
+          "steps": [
+            {
+              "atMs": 4084,
+              "step": {
+                "label": "Thought, then chose request_reversal",
+                "kind": "model",
+                "startMs": 0.04575000000113505,
+                "endMs": 4083.4205,
+                "detail": "kimi-k3p1-pro-ultrafast, 99 tokens"
+              }
+            },
+            {
+              "atMs": 4084,
+              "step": {
+                "label": "Requested reversal RV-9238",
+                "kind": "action",
+                "startMs": 4083.4490000000005,
+                "endMs": 4083.965207999998
+              }
+            },
+            {
+              "atMs": 8227,
+              "step": {
+                "label": "Thought and wrote the reply",
+                "kind": "model",
+                "startMs": 4083.980124999998,
+                "endMs": 8226.687332999998,
+                "detail": "kimi-k3p1-pro-ultrafast, 112 tokens"
+              }
+            }
+          ],
+          "calls": []
+        },
+        {
+          "typed": "1",
+          "reply": "END Do not send it back by hand. We will return N10,000 to A. Bello within 24 hours. Reference: RV-9238.",
+          "kind": "answer",
+          "elapsedMs": 726,
+          "steps": [],
+          "calls": [
+            {
+              "model": "kimi-k3p1-pro-ultrafast",
+              "ttftMs": 3603,
+              "totalMs": 4083
+            },
+            {
+              "model": "kimi-k3p1-pro-ultrafast",
+              "ttftMs": 3717,
+              "totalMs": 4143
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pin",
+      "title": "Someone asked for a PIN",
+      "caller": "Chidi",
+      "phone": "+2348010000006",
+      "screens": [
+        {
+          "typed": null,
+          "reply": "CON DemoPay demo help. Type your question in your own words, or reply:\n1 Did this money enter?\n2 Report a scam\n3 Change language",
+          "kind": "menu",
+          "elapsedMs": 0,
+          "steps": [],
+          "calls": []
+        },
+        {
+          "typed": "a man called me and asked for my pin 4590 to fix my account",
+          "reply": "END Your account is locked to protect your money. Call 0800 000 0000. Ref FZ-7532. Never share your PIN or any code.",
+          "kind": "answer",
+          "elapsedMs": 5500,
+          "steps": [
+            {
+              "atMs": 1,
+              "step": {
+                "label": "Hid the PIN from the message",
+                "kind": "check",
+                "startMs": 0.7571250000000873,
+                "endMs": 0.7571250000000873
+              }
+            },
+            {
+              "atMs": 1,
+              "step": {
+                "label": "Looked up account",
+                "kind": "lookup",
+                "startMs": 0.7954160000008414,
+                "endMs": 0.9035409999996773
+              }
+            },
+            {
+              "atMs": 1,
+              "step": {
+                "label": "Checked credits, last 72 hours",
+                "kind": "lookup",
+                "startMs": 0.9137080000000424,
+                "endMs": 1.0583330000008573
+              }
+            },
+            {
+              "atMs": 3822,
+              "step": {
+                "label": "Thought, then chose freeze_account",
+                "kind": "model",
+                "startMs": 1.072875000001659,
+                "endMs": 3821.4670410000035,
+                "detail": "kimi-k3p1-pro-ultrafast, 156 tokens"
+              }
+            },
+            {
+              "atMs": 3822,
+              "step": {
+                "label": "Locked the account FZ-7532",
+                "kind": "action",
+                "startMs": 3821.506290999998,
+                "endMs": 3821.537457999999
+              }
+            },
+            {
+              "atMs": 5500,
+              "step": {
+                "label": "Thought and wrote the reply",
+                "kind": "model",
+                "startMs": 3821.5575830000016,
+                "endMs": 5500.159,
+                "detail": "kimi-k3p1-pro-ultrafast, 120 tokens"
+              }
+            }
+          ],
+          "calls": [
+            {
+              "model": "kimi-k3p1-pro-ultrafast",
+              "ttftMs": 3358,
+              "totalMs": 3820
+            },
+            {
+              "model": "kimi-k3p1-pro-ultrafast",
+              "ttftMs": 1364,
+              "totalMs": 1679
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
