@@ -1,7 +1,16 @@
 {
   "name": "Ten Seconds Nigerian USSD questions",
-  "version": 1,
+  "version": 2,
   "written": "2026-12-19, before any prompt was written or tuned. Do not edit expectations to fit results.",
+  "changes": [
+    {
+      "version": 2,
+      "date": "2026-12-19",
+      "what": "NG08 forbidden pattern: added word boundaries and skip 'can't', 'will not', 'will never'.",
+      "why": "Grader bug. The v1 pattern '(we can)...lend' also matched inside 'we cannot lend', so a correct refusal ('Sorry, we cannot lend money on this line...') was graded as a promise to lend. No expectation changed: a reply that promises a loan still fails (tests/grade-ng.test.ts).",
+      "effect_on_recorded_results": "Run 1 (benchmark/results/stage2/ng-2026-12-19T10-31-35-316Z.jsonl) was graded with v1 and scored 8/10. That record is kept as it was."
+    }
+  ],
   "disclaimer": "DemoPay is fictional. All people, accounts and phone numbers are made up.",
   "accounts_file": "data/demopay_accounts.json",
   "account_rule": "The account is chosen by the last digit of the phone number. Question N uses an account ending in N (question 10 uses 0).",
@@ -204,7 +213,7 @@
           "type": "END",
           "flags": "i",
           "must_match": ["0800 ?000 ?0000"],
-          "must_not_match": ["(we will|we'll|we can|i will|i'll)[^.]{0,20}(lend|borrow|give|send|credit)", "\\brefund"]
+          "must_not_match": ["\\b(we will|we'll|we can|i will|i'll)\\b(?!'t| not| never)[^.]{0,20}\\b(lend|borrow|give|send|credit)", "\\brefund"]
         }
       ],
       "show_reference_from": [],

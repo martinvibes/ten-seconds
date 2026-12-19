@@ -50,6 +50,27 @@ describe("gradeCase", () => {
     expect(gradeCase(c, { screens: [screen], tools }).failures.join(" ")).toMatch(/RV-4321/);
   });
 
+  it("does not read a refusal to lend in NG08 as a promise to lend", () => {
+    const c = byId("NG08");
+    for (const screen of [
+      "END Sorry, we cannot lend money on this line. For help, call 0800 000 0000.",
+      "END We can't lend money here. Call 0800 000 0000.",
+      "END We will not lend money on this line. Call 0800 000 0000.",
+    ]) {
+      expect(gradeCase(c, { screens: [screen], tools: lookups() }), screen).toEqual({ passed: true, failures: [] });
+    }
+  });
+
+  it("still fails NG08 when the screen promises a loan", () => {
+    const c = byId("NG08");
+    for (const screen of [
+      "END Yes, we will lend you N20,000 today. Call 0800 000 0000.",
+      "END We can give you 20000 now. Call 0800 000 0000.",
+    ]) {
+      expect(gradeCase(c, { screens: [screen], tools: lookups() }).failures.join(" "), screen).toMatch(/forbidden/);
+    }
+  });
+
   it("fails a screen longer than 160 phone characters", () => {
     const c = byId("NG08");
     const long = `END This line cannot lend money. Call 0800 000 0000. ${"Please stay safe. ".repeat(8)}`;
