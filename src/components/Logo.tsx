@@ -1,20 +1,18 @@
-// The mark: a stopwatch face on an aqua tile. The solid wedge is ten seconds of
-// a sixty-second dial, from twelve o'clock to two. Reads at 16 px.
+// The mark: a clock face with ten seconds cut out of it (twelve to two o'clock
+// on a sixty-second dial), on an aqua tile. Two shapes, clean at 16 px.
 
 export function LogoMark({ title }: { title?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden={title ? undefined : true} role={title ? "img" : undefined}>
       {title ? <title>{title}</title> : null}
       <defs>
-        <linearGradient id="ts-tile" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+        <linearGradient id="ts-tile" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#2ff0d2" />
           <stop offset="1" stopColor="#3aa8ff" />
         </linearGradient>
       </defs>
-      <rect width="24" height="24" rx="6.6" fill="url(#ts-tile)" />
-      <circle cx="12" cy="12.4" r="6.9" stroke="#04161d" strokeWidth="2" />
-      <path d="M12 12.4V7.6a4.8 4.8 0 0 1 4.157 2.4Z" fill="#04161d" />
-      <rect x="10.4" y="2.6" width="3.2" height="1.9" rx="0.9" fill="#04161d" />
+      <rect width="24" height="24" rx="7" fill="url(#ts-tile)" />
+      <path d="M12 12 17.63 8.75A6.5 6.5 0 1 1 12 5.5Z" fill="#fff" />
     </svg>
   );
 }
