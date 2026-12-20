@@ -120,7 +120,7 @@ export default function DocsPage() {
                 <a href="#try">Try it</a>.
               </li>
               <li>
-                <strong>Under the hood:</strong> Next.js on Vercel, Fireworks for the model, and a small fictional wallet
+                <strong>Under the hood:</strong> Next.js running as one long-lived server on Vercy, Fireworks for the model, and a small fictional wallet
                 called DemoPay. The source is on <a href={REPO_URL}>GitHub</a>.
               </li>
             </ul>
@@ -541,7 +541,7 @@ export default function DocsPage() {
                 cached prompt. The session id is sent as <code>x-session-affinity</code> to help with that.
               </li>
               <li>
-                Calls go to Fireworks from Vercel&rsquo;s Washington region (<code>iad1</code>).
+                The app runs as one long-lived Node server on Vercy, so a job behind a holding screen keeps running after the reply is sent.
               </li>
             </ul>
           </section>

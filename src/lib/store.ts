@@ -1,5 +1,6 @@
 // Where USSD sessions and finished answers live between requests.
-// On Vercel: Upstash Redis (free tier). Locally and in tests: memory.
+// With KV_REST_API_* set: Upstash Redis (free tier). Otherwise memory, which is
+// fine on one long-lived server (Vercy), locally and in tests.
 
 import { Redis } from "@upstash/redis";
 
@@ -57,7 +58,7 @@ export class UpstashStore implements Store {
 
 const globalForStore = globalThis as unknown as { __tenSecondsStore?: Store };
 
-/** Redis when its settings exist (Vercel), otherwise one shared in-memory store. */
+/** Redis when its settings exist, otherwise one shared in-memory store. */
 export function storeFromEnv(): Store {
   if (globalForStore.__tenSecondsStore) return globalForStore.__tenSecondsStore;
   const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;

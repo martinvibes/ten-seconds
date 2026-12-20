@@ -11,7 +11,7 @@ export const MODELS = {
   normalSpeed: "accounts/fireworks/models/kimi-k3p1-pro",
 } as const;
 
-/** Each USSD job stops by this time, well inside Vercel's 60-second limit. */
+/** Each USSD job stops by this time, well inside the routes' 60-second limit. */
 export const JOB_DEADLINE_MS = 30_000;
 
 export function fireworksCaller(apiKey: string): LlmCaller {

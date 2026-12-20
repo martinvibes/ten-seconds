@@ -27,3 +27,6 @@ next-env.d.ts
 research_notes/
 reports/
 out/
+
+# Vercy CLI
+.vercy

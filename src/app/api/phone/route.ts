@@ -14,7 +14,7 @@ export const maxDuration = 60;
 
 const ORIGINS = (
   process.env.WEB_ORIGINS ??
-  "https://ten-seconds.vercy.fun,https://ten-seconds-theta.vercel.app,http://localhost:3000,http://localhost:3123"
+  "https://ten-seconds.vercy.fun,http://localhost:3000,http://localhost:3123"
 )
   .split(",")
   .map((origin) => origin.trim())
@@ -22,7 +22,7 @@ const ORIGINS = (
 
 const log = (entry: Record<string, unknown>) => console.log(JSON.stringify(entry));
 
-/** The race's left phone waits this long for the normal-speed model, inside Vercel's 60 s. */
+/** The race's left phone waits this long for the normal-speed model, inside the route's 60 s limit. */
 const NORMAL_WAIT_MS = 52_000;
 
 function logged(lane: "ultrafast" | "normal", model: string, deadlineMs?: number) {

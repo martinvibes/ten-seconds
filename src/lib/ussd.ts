@@ -1,7 +1,7 @@
 // One Africa's Talking USSD request in, one screen out, always inside the time limit.
 //
 // The clock: the callback arrives at 0 s. If no checked answer is ready by 7.5 s,
-// reply with the holding screen and keep the job running (after() on Vercel).
+// reply with the holding screen and keep the job running (Next.js after()).
 // When the caller presses 1, show the finished answer. After two holding screens,
 // send the safe fallback and end the session.
 
@@ -26,7 +26,7 @@ export type UssdRequest = { sessionId: string; serviceCode?: string; phoneNumber
 export type UssdDeps = {
   store: Store;
   runTurn: RunTurn;
-  /** Keeps background work alive after the reply is sent (after() on Vercel). */
+  /** Keeps background work alive after the reply is sent (Next.js after()). */
   waitUntil: (p: Promise<unknown>) => void;
   holdAfterMs?: number;
   pollEveryMs?: number;

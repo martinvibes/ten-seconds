@@ -12,10 +12,10 @@ Built solo for the Fireworks Ultra-fast Buildathon, Indie track.
 
 ## Try it
 
-- **Website:** https://ten-seconds-theta.vercel.app
+- **Website:** https://ten-seconds.vercy.fun
   - **The phone:** pick a made-up caller, then tap a question or type your own. Try `one man say he send me 45000 by mistake make i send am back` as Titi. Expect an answer in a few seconds, with each step and its time listed beside the phone.
   - **The race:** press **Start the race** to send one question to both phones at once.
-- **Docs:** https://ten-seconds-theta.vercel.app/docs explains the problem, a call step by step, the engine, the rules, the tests and the limits.
+- **Docs:** https://ten-seconds.vercy.fun/docs explains the problem, a call step by step, the engine, the rules, the tests and the limits.
 - **Africa's Talking simulator:** the USSD callback is built for Africa's Talking's free sandbox. The steps are in the docs, under *Try it*.
 
 ## Who it helps
@@ -32,7 +32,7 @@ The trick: a stranger says he sent you money by mistake and asks you to send it 
 ## How it works
 
 ```
-caller ──USSD──▶ Africa's Talking ──POST──▶ /api/ussd/<secret> (Vercel)
+caller ──USSD──▶ Africa's Talking ──POST──▶ /api/ussd/<secret> (Vercy) 
                                               │
      1. hide any PIN, code or card number ────┤  plain code, milliseconds
      2. look up the account, list 72 h of     │
@@ -123,6 +123,8 @@ npm test                       # 123 tests, no network needed
 FIREWORKS_API_KEY=... npm run ng   # the 10 Nigerian questions, live
 FIREWORKS_API_KEY=... npm run dev  # the website on http://localhost:3000
 ```
+
+To host it, deploy with the [Vercy CLI](https://www.npmjs.com/package/@vercy/cli): `vercy deploy`. Use the `nextjs-server` project type with persistent compute (the free 105 MB tier is enough), then set `FIREWORKS_API_KEY` and `USSD_CALLBACK_TOKEN` with `vercy env set`.
 
 | Setting | What it is |
 |---|---|
