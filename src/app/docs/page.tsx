@@ -120,7 +120,7 @@ export default function DocsPage() {
                 <a href="#try">Try it</a>.
               </li>
               <li>
-                <strong>Under the hood:</strong> Next.js running as one long-lived server on Vercy, Fireworks for the model, and a small fictional wallet
+                <strong>Under the hood:</strong> Next.js, with the website on Vercy and the phone line on Railway, Fireworks for the model, and a small fictional wallet
                 called DemoPay. The source is on <a href={REPO_URL}>GitHub</a>.
               </li>
             </ul>
@@ -246,8 +246,9 @@ export default function DocsPage() {
                 Africa&rsquo;s Talking account works.
               </li>
               <li>
-                Enter a Nigerian number, for example <code>+2348010000001</code>, and press Connect. The last digit of the
-                number picks the DemoPay account (see <a href="#demopay">DemoPay accounts</a>).
+                Enter a real Nigerian number in full, with the <code>+</code>, and press Connect. In our test the simulator
+                refused made-up numbers such as <code>+2348010000001</code> but took a real one. The last digit of the number
+                picks the DemoPay account (see <a href="#demopay">DemoPay accounts</a>).
               </li>
               <li>
                 Open USSD and dial <code>{code}</code>.
@@ -541,7 +542,7 @@ export default function DocsPage() {
                 cached prompt. The session id is sent as <code>x-session-affinity</code> to help with that.
               </li>
               <li>
-                The app runs as one long-lived Node server on Vercy, so a job behind a holding screen keeps running after the reply is sent.
+                The phone line runs as one long-lived Node server on Railway, so a job behind a holding screen keeps running after the reply is sent. The website on Vercy calls it.
               </li>
             </ul>
           </section>

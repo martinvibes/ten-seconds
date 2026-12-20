@@ -32,7 +32,7 @@ The trick: a stranger says he sent you money by mistake and asks you to send it 
 ## How it works
 
 ```
-caller ──USSD──▶ Africa's Talking ──POST──▶ /api/ussd/<secret> (Vercy) 
+caller ──USSD──▶ Africa's Talking ──POST──▶ /api/ussd/<secret> (Railway)
                                               │
      1. hide any PIN, code or card number ────┤  plain code, milliseconds
      2. look up the account, list 72 h of     │
@@ -124,7 +124,7 @@ FIREWORKS_API_KEY=... npm run ng   # the 10 Nigerian questions, live
 FIREWORKS_API_KEY=... npm run dev  # the website on http://localhost:3000
 ```
 
-To host it, deploy with the [Vercy CLI](https://www.npmjs.com/package/@vercy/cli): `vercy deploy`. Use the `nextjs-server` project type with persistent compute (the free 105 MB tier is enough), then set `FIREWORKS_API_KEY` and `USSD_CALLBACK_TOKEN` with `vercy env set`.
+Hosting: the website is on [Vercy](https://vercy.fun) (`vercy deploy`, `nextjs-server` type, with `NEXT_PUBLIC_API_BASE` set to the phone line's address). The phone line and every model call run on [Railway](https://railway.com) (`railway up`), as one long-lived Node server, with `FIREWORKS_API_KEY`, `USSD_CALLBACK_TOKEN` and `WEB_ORIGINS` set there. We first ran both on Vercy's free 105 MB server, but answers there took 10 to 12 s against 1 to 2 s on Railway, past Africa's Talking's limit. *Measured on 20 Dec 2026, three questions each.*
 
 | Setting | What it is |
 |---|---|

@@ -1,6 +1,6 @@
 // Where USSD sessions and finished answers live between requests.
 // With KV_REST_API_* set: Upstash Redis (free tier). Otherwise memory, which is
-// fine on one long-lived server (Vercy), locally and in tests.
+// fine on one long-lived server (Railway), locally and in tests.
 
 import { Redis } from "@upstash/redis";
 
