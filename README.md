@@ -16,7 +16,7 @@ Built solo for the Fireworks Ultra-fast Buildathon, Indie track.
   - **The phone:** pick a made-up caller, then tap a question or type your own. Try `one man say he send me 45000 by mistake make i send am back` as Titi. Expect an answer in a few seconds, with each step and its time listed beside the phone.
   - **The race:** press **Start the race** to send one question to both phones at once.
 - **Docs:** https://ten-seconds.vercy.fun/docs explains the problem, a call step by step, the engine, the rules, the tests and the limits.
-- **Africa's Talking simulator:** the USSD callback is built for Africa's Talking's free sandbox. The steps are in the docs, under *Try it*.
+- **Africa's Talking simulator:** the USSD callback is built for Africa's Talking's free sandbox, on the sandbox code `*384*12016#`. The steps are in the docs, under *Try it*.
 
 ## Who it helps
 
@@ -132,7 +132,7 @@ To host it, deploy with the [Vercy CLI](https://www.npmjs.com/package/@vercy/cli
 | `USSD_CALLBACK_TOKEN` | The secret part of the Africa's Talking callback URL, `/api/ussd/<token>`. |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Optional Upstash Redis for sessions across servers. Without them, memory is used. |
 | `WEB_ORIGINS` | Websites allowed to call `/api/phone` from a browser. |
-| `NEXT_PUBLIC_USSD_CODE` | The code shown on the website's phone. |
+| `NEXT_PUBLIC_USSD_CODE` | The code shown on the website's phone. Defaults to the sandbox code `*384*12016#`. |
 
 **Model settings** (in [`src/lib/runtime.ts`](src/lib/runtime.ts) and [`src/lib/engine.ts`](src/lib/engine.ts)):
 

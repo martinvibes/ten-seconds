@@ -6,8 +6,8 @@ export const REPO_URL = "https://github.com/martinvibes/ten-seconds";
 /** Where the phone API lives. Empty means the same site (the server build). */
 export const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "";
 
-/** The Africa's Talking sandbox code, once the channel exists. */
-export const USSD_CODE = process.env.NEXT_PUBLIC_USSD_CODE ?? "";
+/** The Africa's Talking sandbox channel (a shared sandbox code, not a live one). */
+export const USSD_CODE = process.env.NEXT_PUBLIC_USSD_CODE ?? "*384*12016#";
 
 /** What Africa's Talking shows the caller when the callback gives no proper answer in time (SOURCES.atFailed). */
 export const AT_FAILED_MESSAGE =
