@@ -366,7 +366,7 @@ export default function Home() {
           </div>
           <ul className="leads" data-reveal>
             <li>
-              <strong>A test network, not a live code.</strong> Ten Seconds is built for Africa&rsquo;s Talking&rsquo;s
+              <strong>A test network, not a live code.</strong> Ten Seconds runs on Africa&rsquo;s Talking&rsquo;s
               sandbox and simulator. No Nigerian network sends real calls to it yet.
             </li>
             <li>

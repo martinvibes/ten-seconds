@@ -13,6 +13,8 @@
   --line: rgb(232 234 239 / 0.1);
   --line-2: rgb(232 234 239 / 0.2);
   --accent: #5fd4ff;
+  --aqua: #2ff0d2;
+  --aqua-2: #5fd4ff;
   --accent-ink: #03141c;
   --allow: #7fe0a7;
   --refuse: #ff7a66;
@@ -30,6 +32,8 @@
   --line: rgb(10 11 13 / 0.12);
   --line-2: rgb(10 11 13 / 0.24);
   --accent: #006a94;
+  --aqua: #00806e;
+  --aqua-2: #006a94;
   --accent-ink: #f2fbff;
   --allow: #177a48;
   --refuse: #b93220;
@@ -92,12 +96,12 @@ p {
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--aqua);
   color: var(--accent-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--aqua);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -254,6 +258,13 @@ p {
   font-weight: 400;
   font-size: 1.04em;
   letter-spacing: -0.03em;
+  /* The ending of each heading carries the aqua. */
+  color: var(--aqua);
+  background: linear-gradient(100deg, var(--aqua) 10%, var(--aqua-2) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.06em; /* keeps the italic's last stroke inside the clip */
 }
 
 .line {
@@ -539,8 +550,9 @@ li {
 }
 
 .brand svg {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
+  flex: none;
 }
 
 .brand,
@@ -1347,6 +1359,7 @@ li {
 
 .stat__num {
   display: block;
+  color: var(--aqua);
   font-family: var(--serif);
   font-size: clamp(2.4rem, 5.4vw, 4.4rem);
   font-weight: 400;

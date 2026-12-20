@@ -16,7 +16,7 @@ Built solo for the Fireworks Ultra-fast Buildathon, Indie track.
   - **The phone:** pick a made-up caller, then tap a question or type your own. Try `one man say he send me 45000 by mistake make i send am back` as Titi. Expect an answer in a few seconds, with each step and its time listed beside the phone.
   - **The race:** press **Start the race** to send one question to both phones at once.
 - **Docs:** https://ten-seconds.vercy.fun/docs explains the problem, a call step by step, the engine, the rules, the tests and the limits.
-- **Africa's Talking simulator:** the USSD callback is built for Africa's Talking's free sandbox, on the sandbox code `*384*12016#`. The steps are in the docs, under *Try it*.
+- **Africa's Talking simulator:** the USSD line runs on Africa's Talking's free sandbox, on the sandbox code `*384*12016#`. We called it through their simulator on 20 Dec 2026 and got an answer. The steps are in the docs, under *Try it*.
 
 ## Who it helps
 
@@ -148,7 +148,7 @@ Hosting: the website is on [Vercy](https://vercy.fun) (`vercy deploy`, `nextjs-s
 
 ## Limits
 
-- **Not live.** It is built for Africa's Talking's sandbox. No Nigerian network sends real calls to it.
+- **Not live.** It runs on Africa's Talking's sandbox. No Nigerian network sends real calls to it.
 - **Fake accounts.** DemoPay is fictional; there is no real wallet behind it.
 - **Languages.** English and Pidgin only. Hausa, Yoruba and Igbo are not supported.
 - **Where it still fails:**

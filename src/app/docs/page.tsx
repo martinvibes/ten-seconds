@@ -895,7 +895,7 @@ export default function DocsPage() {
             <h2>Limits</h2>
             <ul className="dash">
               <li>
-                <strong>A test network, not a live code.</strong> Ten Seconds is built for Africa&rsquo;s Talking&rsquo;s
+                <strong>A test network, not a live code.</strong> Ten Seconds runs on Africa&rsquo;s Talking&rsquo;s
                 sandbox. No Nigerian network sends real calls to it.
               </li>
               <li>
@@ -955,7 +955,7 @@ export default function DocsPage() {
             <details>
               <summary>Is this live on a real network?</summary>
               <p>
-                No. It is built for Africa&rsquo;s Talking&rsquo;s free sandbox, which you reach through their simulator. Going
+                No. It runs on Africa&rsquo;s Talking&rsquo;s free sandbox, which you reach through their simulator. Going
                 live costs money and needs a registered company. See <a href="#limits">Limits</a>.
               </p>
             </details>
