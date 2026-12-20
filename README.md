@@ -164,4 +164,5 @@ Development ran in Claude Code through the Fireworks Nexus gateway; the first se
 - **Built with AI.** The planning brief was drafted with Claude. The code was written with Claude Code (Claude Opus 5.5) through Fireworks Nexus, on a Claude subscription.
 - **Benchmark.** [AfriVal](https://github.com/afrival/afrival-study-2026) by Njenga Kariuki (code MIT, tasks CC BY 4.0).
 - **Africa's Talking.** Its USSD sandbox and documentation.
+- **Demo video.** Narrated by the builder in their own voice. Motion graphics made with [HyperFrames](https://hyperframes.heygen.com). Music: "Deep Urban" from [Mixkit](https://mixkit.co/free-stock-music/) (Mixkit free licence). Sound effects from the HyperFrames sound kit (Pixabay licence).
 - **Licence.** MIT, see [LICENSE](LICENSE).
