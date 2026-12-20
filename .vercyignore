@@ -1,0 +1,8 @@
+# Never upload: the private brief, research notes, local builds
+TEN_SECONDS_BRIEF_V3.md
+research_notes/
+reports/
+out/
+docs/
+.claude/
+tsconfig.tsbuildinfo

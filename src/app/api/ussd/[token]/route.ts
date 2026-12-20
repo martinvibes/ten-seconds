@@ -14,7 +14,8 @@ export const maxDuration = 60;
 type Context = { params: Promise<{ token: string }> };
 
 function notSetUp(): boolean {
-  return Boolean(process.env.VERCEL) && !process.env.USSD_CALLBACK_TOKEN;
+  // Fail closed on any production host: without the secret, nobody may spend model calls.
+  return process.env.NODE_ENV === "production" && !process.env.USSD_CALLBACK_TOKEN;
 }
 
 const log = (entry: Record<string, unknown>) => console.log(JSON.stringify(entry));
