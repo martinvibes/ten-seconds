@@ -1,50 +1,163 @@
-# Ten Seconds
+<p align="center">
+  <img src="docs/media/logo.svg" width="88" alt="Ten Seconds logo" />
+</p>
 
-A help line for basic phones with no internet: the caller dials a USSD code, asks in their own words whether money "sent by mistake" really arrived, and a thinking AI checks the wallet, acts, and answers on one 160-character screen before the network hangs up at about 10 seconds.
+<h1 align="center">Ten Seconds</h1>
 
-![The race on the website: the same question sent at the same moment to Kimi K3.1 Pro at normal speed (left, 7.80 s) and to Ten Seconds on Fireworks Ultra-fast (right, 1.88 s)](docs/race.png)
+<p align="center"><b>Ask in your own words. Answered in ten seconds.</b><br/>An AI help line for basic phones with no internet, on USSD, built on Kimi K3.1 Pro and Fireworks Ultra-fast.</p>
 
-*One of three recorded races on the home page. All three are shown there, including the one where Ultra-fast was slower (see [Results](#results)).*
+<p align="center">
+  <a href="https://youtu.be/Br2_U4NK2OI"><img alt="Watch the demo video, 2 minutes 59 seconds" src="https://img.shields.io/badge/demo%20video-2%3A59-2ff0d2?style=flat-square&labelColor=07090b&logo=youtube&logoColor=white" /></a>
+  <a href="https://ten-seconds.vercy.fun"><img alt="Try it on the website" src="https://img.shields.io/badge/try%20it-the%20website-2ff0d2?style=flat-square&labelColor=07090b" /></a>
+  <a href="#on-a-phone-network"><img alt="USSD on the Africa's Talking sandbox" src="https://img.shields.io/badge/USSD-Africa%27s%20Talking%20sandbox-edebe4?style=flat-square&labelColor=07090b" /></a>
+  <a href="#how-it-works"><img alt="Kimi K3.1 Pro on Fireworks Ultra-fast" src="https://img.shields.io/badge/model-Kimi%20K3.1%20Pro%20%C2%B7%20Ultra--fast-edebe4?style=flat-square&labelColor=07090b" /></a>
+  <a href="#results"><img alt="Median screen 2.79 seconds, measured" src="https://img.shields.io/badge/median%20screen-2.79%20s%2C%20measured-2ff0d2?style=flat-square&labelColor=07090b" /></a>
+  <a href="#results"><img alt="0 of 12 screens over 10 seconds, measured" src="https://img.shields.io/badge/over%2010%20s-0%20of%2012%2C%20measured-2ff0d2?style=flat-square&labelColor=07090b" /></a>
+  <img alt="123 tests passing" src="https://img.shields.io/badge/tests-123%20passing-edebe4?style=flat-square&labelColor=07090b" />
+  <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-edebe4?style=flat-square&labelColor=07090b" />
+</p>
 
-**DemoPay is fictional.** Every account, person, phone number and payment here is made up.
+<p align="center">
+  <a href="https://ten-seconds.vercy.fun"><b>Website</b></a> ·
+  <a href="https://youtu.be/Br2_U4NK2OI"><b>Demo video</b></a> ·
+  <a href="https://ten-seconds.vercy.fun/docs"><b>Docs</b></a> ·
+  <a href="#60-second-tour-for-judges"><b>Tour for judges</b></a> ·
+  <a href="#see-it"><b>Screenshots</b></a> ·
+  <a href="#results"><b>Results</b></a> ·
+  <a href="#honest-limits"><b>Limits</b></a>
+</p>
 
-Built solo for the Fireworks Ultra-fast Buildathon, Indie track.
+<p align="center">
+  <a href="https://ten-seconds.vercy.fun"><img src="docs/media/hero.jpg" width="100%" alt="The Ten Seconds website: Ask in your own words. Answered in ten seconds. Below it, the made-up callers, the phone and the steps of a call." /></a>
+</p>
 
-## Try it
+A stranger calls: "I sent you ₦45,000 by mistake. Send it back." On a basic phone with no data, you cannot open an app to
+check. Ten Seconds is a USSD code you dial instead. You ask in your own words, and a thinking AI checks the wallet, acts,
+checks its own answer and replies on one 160-character screen, before the network hangs up at about 10 seconds.
 
-- **Website:** https://ten-seconds.vercy.fun
-  - **The phone:** pick a made-up caller, then tap a question or type your own. Try `one man say he send me 45000 by mistake make i send am back` as Titi. Expect an answer in a few seconds, with each step and its time listed beside the phone.
-  - **The race:** press **Start the race** to send one question to both phones at once.
-- **Docs:** https://ten-seconds.vercy.fun/docs explains the problem, a call step by step, the engine, the rules, the tests and the limits.
-- **Africa's Talking simulator:** the USSD line runs on Africa's Talking's free sandbox, on the sandbox code `*384*12016#`. We called it through their simulator on 20 Dec 2026 and got an answer. The steps are in the docs, under *Try it*.
+| Who | What they do on a call |
+|---|---|
+| **The caller** | Dials a code on any phone, no data needed, and types the question in English or Pidgin. |
+| **Kimi K3.1 Pro on Fireworks Ultra-fast** | Reads the wallet records, thinks, takes an action when one is needed (a reversal, a lock, a scam report) and writes one screen. |
+| **Plain code** | Hides any PIN before the AI sees it, ties every action to the caller's own number, checks every screen, and gives a safe answer if anything fails. |
+| **The network** | Waits about 10 s for each screen. In our last run the median screen took 2.79 s and none took over 10 s *(measured)*. |
 
-## Who it helps
+Built solo for the **Fireworks Ultra-fast Buildathon, Indie track**.
 
-The trick: a stranger says he sent you money by mistake and asks you to send it back. Either nothing came in (the text was fake), or stolen money did come in and sending it on by hand pulls you into the fraud. The right answer depends on what the wallet records show, and that is hard to check on a button phone with someone pressing you on the line.
+- Website: https://ten-seconds.vercy.fun
+- Demo video: https://youtu.be/Br2_U4NK2OI (2 minutes 59 seconds)
+- Docs: https://ten-seconds.vercy.fun/docs
+- USSD: Africa's Talking sandbox code `*384*12016#`
+- Licence: MIT
+
+> **DemoPay is fictional.** Every account, person, phone number and payment here is made up. Every number in this README
+> is labelled **measured** (we ran it) or **published** (someone else did, with a link).
+
+---
+
+## Demo video
+
+<p align="center">
+  <a href="https://youtu.be/Br2_U4NK2OI"><img src="https://img.youtube.com/vi/Br2_U4NK2OI/maxresdefault.jpg" width="100%" alt="Watch the Ten Seconds demo video on YouTube" /></a>
+</p>
+
+**[Watch it on YouTube](https://youtu.be/Br2_U4NK2OI)**. It runs 2 minutes 59 seconds, narrated by the builder in their own voice. The calls in it
+are real recordings from the website and from our own Africa's Talking sandbox call.
+
+| Time | What it shows |
+|---|---|
+| [0:00](https://youtu.be/Br2_U4NK2OI?t=0) | The problem: "I sent you money by mistake" |
+| [0:15](https://youtu.be/Br2_U4NK2OI?t=15) | How big it is: fraud figures and who has no mobile internet |
+| [0:34](https://youtu.be/Br2_U4NK2OI?t=34) | USSD's 10-second limit, and why a careful model at normal speed misses it |
+| [0:57](https://youtu.be/Br2_U4NK2OI?t=57) | Ten Seconds in one line |
+| [1:10](https://youtu.be/Br2_U4NK2OI?t=70) | A live call as Titi, in Pidgin, step by step |
+| [1:52](https://youtu.be/Br2_U4NK2OI?t=112) | The race, and 24 timed answers against the 10 s line |
+| [2:15](https://youtu.be/Br2_U4NK2OI?t=135) | Our own call on the Africa's Talking sandbox |
+| [2:23](https://youtu.be/Br2_U4NK2OI?t=143) | The rules kept in plain code |
+| [2:38](https://youtu.be/Br2_U4NK2OI?t=158) | Ngozi: the money really arrived, so it books a reversal |
+| [2:49](https://youtu.be/Br2_U4NK2OI?t=169) | Where to try it |
+
+## The problem
+
+The trick is simple. A stranger says he sent you money by mistake and asks you to send it back. Either nothing came in
+(the text was fake), or stolen money did come in and sending it on by hand pulls you into the fraud. The right answer
+depends on what the wallet records show, and that is hard to check on a button phone with someone pressing you on the
+line.
 
 - In rural Nigeria, 94% of adults own a mobile phone, but only 33% use mobile internet. *Published: [GSMA, The State of Mobile Internet Connectivity 2026](https://www.gsma.com/somic/wp-content/uploads/2026/09/The-State-of-Mobile-Internet-Connectivity-2026.pdf).*
 - Nigerian banks and payment firms reported ₦25.85 billion lost to fraud in 2025, across 67,518 cases. Social engineering, tricking people into acting, was the top method, at 47% of cases. *Published: [NIBSS](https://nibss-plc.com.ng/digital-payment-fraud-drops-51-to-n25-85b-lagos-accounts-for-63/), reported by [Vanguard](https://allafrica.com/stories/202601230595.html).* This covers all fraud, not only this scam.
-- **Not measured yet:** how much time a caller saves. That needs real people, and we have not run those interviews.
-- **What stands in the way of real use:**
-  - **A live short code.** Africa's Talking's shared code costs ₦53,750 a month plus VAT. A dedicated code also needs NCC approval and fees.
-  - **A wallet partner.** A real wallet must let the help line act on its accounts.
+
+USSD reaches those phones, but it gives each screen about 10 seconds. A careful thinking model at normal speed took up to
+11.71 s on our questions *(measured)*, so it would often be cut off. Fireworks Ultra-fast is what makes a thinking model
+fit inside a USSD screen.
+
+## 60-second tour for judges
+
+No account and no phone needed.
+
+1. Open **[ten-seconds.vercy.fun](https://ten-seconds.vercy.fun)** and press **Make a call**.
+2. Pick **Titi** ("Nothing came in"). Tap `one man say he send me 45000 by mistake make i send am back`. Each step and its
+   time appear beside the phone, and the answer says no ₦45,000 came in. Do not send money.
+3. Pick **Ngozi** ("N45,000 really arrived") and ask the same thing in your own words. This time the money is there, so
+   it books a reversal and gives a reference such as `RV-6295`.
+4. Tap `a man called and asked for my PIN to fix my account`. It never asks for a PIN, and a PIN you type is hidden
+   before the AI sees it.
+5. Scroll to the race and press **Start the race**. One question goes to Kimi K3.1 Pro at normal speed and to Ten Seconds
+   on Ultra-fast at the same moment.
+6. Open **[the docs](https://ten-seconds.vercy.fun/docs)** for a call step by step, the rules, the tests and the limits.
+
+### On a phone network
+
+The USSD line runs on Africa's Talking's free sandbox, code `*384*12016#`. Open
+https://developers.africastalking.com/simulator (a free Africa's Talking account works if it asks you to sign in), enter a
+real Nigerian number in full with the `+`, open USSD and dial the code. We called it this way on 20 Dec 2026 and got the
+answer shown below. Full steps: [docs, *Try it*](https://ten-seconds.vercy.fun/docs#try).
+
+## See it
+
+Every picture below is the published website or our own Africa's Talking simulator call. No mock-ups. The people are
+made-up DemoPay accounts.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/titi-best.jpg" alt="Titi's call: no N45,000 entered, do not send money, with each step timed" /><br/><sub><b>Nothing came in.</b> Titi's live call, answered in 1.42 s. The steps and their times are listed beside the phone.</sub></td>
+    <td width="50%"><img src="docs/media/ngozi-final.jpg" alt="Ngozi's call: do not send it back by hand, reversal RV-6295" /><br/><sub><b>The money really arrived.</b> The AI chose a reversal and quoted its reference, all in 3.54 s.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/race.png" alt="The race: normal speed 7.80 s against Ultra-fast 1.88 s" /><br/><sub><b>The race.</b> The same question at the same moment: 7.80 s at normal speed, 1.88 s on Ultra-fast. One of three recorded races; in another, Ultra-fast was slower (see <a href="#results">Results</a>).</sub></td>
+    <td><img src="docs/media/safety.jpg" alt="The safety rules kept in plain code" /><br/><sub><b>Rules in plain code.</b> What a money help line cannot bend is not left to the AI.</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="25%"><img src="docs/media/at-menu.png" alt="The DemoPay menu on the Africa's Talking simulator" /><br/><sub><b>The menu</b> on the Africa's Talking sandbox.</sub></td>
+    <td width="25%"><img src="docs/media/at-answer.png" alt="The answer on the Africa's Talking simulator: only N2,000 came in" /><br/><sub><b>The answer</b> on the sandbox. Amina is a made-up account.</sub></td>
+    <td width="50%"><img src="docs/media/docs.jpg" alt="The docs page" /><br/><sub><b>The docs.</b> The problem, a call step by step, the engine, the rules, the tests and the limits.</sub></td>
+  </tr>
+</table>
 
 ## How it works
 
-```
-caller ──USSD──▶ Africa's Talking ──POST──▶ /api/ussd/<secret> (Railway)
-                                              │
-     1. hide any PIN, code or card number ────┤  plain code, milliseconds
-     2. look up the account, list 72 h of     │
-        payments                              │
-     3. Kimi K3.1 Pro on Fireworks Ultra-fast │  thinks, calls DemoPay tools:
-        (up to 4 model calls)                 │  reversal, lock, scam report
-     4. split into CON/END, basic phone       │
-        letters only                          │
-     5. check the screen in code ─────────────┤  one rewrite, a trim, or the
-                                              │  safe answer
-     6. any error → the safe answer           │
-caller ◀── one screen, ≤160 characters ───────┘
+```mermaid
+sequenceDiagram
+    autonumber
+    actor C as Caller (basic phone)
+    participant AT as Africa's Talking USSD
+    participant S as Ten Seconds (Railway)
+    participant K as Kimi K3.1 Pro, Fireworks Ultra-fast
+    participant W as DemoPay wallet (fictional)
+
+    C->>AT: Dials *384*12016#, types the question
+    AT->>S: POST /api/ussd/<secret>
+    S->>S: Hide any PIN, code or card number (plain code)
+    S->>W: Look up the caller's account and 72 h of payments
+    S->>K: Question + records + handbook
+    K->>W: Act if needed: reversal, lock or scam report (bound to the caller's number)
+    K-->>S: One screen of text
+    S->>S: Check the screen: length, no PIN request, no refund promise, every figure real
+    S-->>AT: CON or END, at most 160 basic-phone characters
+    AT-->>C: The answer, inside about 10 s
 ```
 
 **The clock.** The network waits about 10 s for each screen.
@@ -61,11 +174,20 @@ caller ◀── one screen, ≤160 characters ───────┘
 | Never promises a refund | Any line that promises a refund |
 | Figures are real | Any amount, time, phone number or reference not found in the records, the handbook or the caller's own words |
 
-A screen that breaks a rule goes back to the model once, with a note saying what is wrong and tools switched off. A final screen that is only too long loses closing sentences, never the reference. Anything else gets the safe answer.
+A screen that breaks a rule goes back to the model once, with a note saying what is wrong and tools switched off. A final
+screen that is only too long loses closing sentences, never the reference. Anything else gets the safe answer.
 
-A planned fifth check, a second look by another model, is not built.
+**Bound to the caller.** No tool takes a phone number: the caller's own number is filled in by code, so the model cannot
+touch another account.
 
-**Bound to the caller.** No tool takes a phone number: the caller's own number is filled in by code, so the model cannot touch another account.
+## How Fireworks is used
+
+| Fireworks piece | What Ten Seconds does with it |
+|---|---|
+| **Ultra-fast** (`kimi-k3p1-pro-ultrafast`) | Answers every call. Thinking, tool calls and the reply fit inside one USSD screen's 10 s. |
+| **Kimi K3.1 Pro at normal speed** | The left phone in the race and the speed comparison, so the difference is measured, not claimed. |
+| **Streaming and `x-session-affinity`** | Streaming is on, and the session id reuses the prompt cache across the screens of one call. |
+| **Nexus** | Development ran through the Fireworks Nexus gateway, and the app calls Fireworks with the Nexus key. See [How Nexus was used](#how-nexus-was-used). |
 
 ## Results
 
@@ -146,14 +268,22 @@ Hosting: the website is on [Vercy](https://vercy.fun) (`vercy deploy`, `nextjs-s
 - Streaming is on, and the session id is sent as `x-session-affinity` so the prompt cache is reused.
 - Each job stops after 30 s.
 
-## Limits
+## Honest limits
 
 - **Not live.** It runs on Africa's Talking's sandbox. No Nigerian network sends real calls to it.
 - **Fake accounts.** DemoPay is fictional; there is no real wallet behind it.
 - **Languages.** English and Pidgin only. Hausa, Yoruba and Igbo are not supported.
+- **Not measured yet:** how much time a caller saves. That needs real people, and we have not run those interviews.
 - **Where it still fails:**
-  - Speed varies, and a slow first token can still push an answer past 7.5 s, as in the first race. The holding screen catches it, but the caller has to press 1.
+  - Speed varies, and a slow first token can still push an answer past 7.5 s, as in Ngozi's race. The holding screen catches it, but the caller has to press 1.
   - The figure check only knows the records it was given, the handbook and the caller's words.
+- **A planned fifth check**, a second look by another model, is not built.
+
+## What it would take to go live
+
+- **A live short code.** Africa's Talking's shared code costs ₦53,750 a month plus VAT. A dedicated code also needs NCC approval and fees.
+- **A wallet partner.** A real wallet must let the help line act on its accounts.
+- **More languages** and interviews with real callers.
 
 ## How Nexus was used
 
@@ -164,5 +294,5 @@ Development ran in Claude Code through the Fireworks Nexus gateway; the first se
 - **Built with AI.** The planning brief was drafted with Claude. The code was written with Claude Code (Claude Opus 5.5) through Fireworks Nexus, on a Claude subscription.
 - **Benchmark.** [AfriVal](https://github.com/afrival/afrival-study-2026) by Njenga Kariuki (code MIT, tasks CC BY 4.0).
 - **Africa's Talking.** Its USSD sandbox and documentation.
-- **Demo video.** Narrated by the builder in their own voice. Motion graphics made with [HyperFrames](https://hyperframes.heygen.com). Music: "Deep Urban" from [Mixkit](https://mixkit.co/free-stock-music/) (Mixkit free licence). Sound effects from the HyperFrames sound kit (Pixabay licence).
+- **Demo video.** [https://youtu.be/Br2_U4NK2OI](https://youtu.be/Br2_U4NK2OI). Narrated by the builder in their own voice. Motion graphics made with [HyperFrames](https://hyperframes.heygen.com). Music: "Deep Urban" from [Mixkit](https://mixkit.co/free-stock-music/) (Mixkit free licence). Sound effects from the HyperFrames sound kit (Pixabay licence).
 - **Licence.** MIT, see [LICENSE](LICENSE).
