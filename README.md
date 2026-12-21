@@ -7,7 +7,7 @@
 <p align="center"><b>Ask in your own words. Answered in ten seconds.</b><br/>An AI help line for basic phones with no internet, on USSD, built on Kimi K3.1 Pro and Fireworks Ultra-fast.</p>
 
 <p align="center">
-  <a href="https://youtu.be/Br2_U4NK2OI"><img alt="Watch the demo video, 2 minutes 59 seconds" src="https://img.shields.io/badge/demo%20video-2%3A59-2ff0d2?style=flat-square&labelColor=07090b&logo=youtube&logoColor=white" /></a>
+  <a href="https://youtu.be/aiBLAPr_H5s"><img alt="Watch the demo video, 3 minutes 51 seconds" src="https://img.shields.io/badge/demo%20video-3%3A51-2ff0d2?style=flat-square&labelColor=07090b&logo=youtube&logoColor=white" /></a>
   <a href="https://ten-seconds.vercy.fun"><img alt="Try it on the website" src="https://img.shields.io/badge/try%20it-the%20website-2ff0d2?style=flat-square&labelColor=07090b" /></a>
   <a href="#on-a-phone-network"><img alt="USSD on the Africa's Talking sandbox" src="https://img.shields.io/badge/USSD-Africa%27s%20Talking%20sandbox-edebe4?style=flat-square&labelColor=07090b" /></a>
   <a href="#how-it-works"><img alt="Kimi K3.1 Pro on Fireworks Ultra-fast" src="https://img.shields.io/badge/model-Kimi%20K3.1%20Pro%20%C2%B7%20Ultra--fast-edebe4?style=flat-square&labelColor=07090b" /></a>
@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://ten-seconds.vercy.fun"><b>Website</b></a> ·
-  <a href="https://youtu.be/Br2_U4NK2OI"><b>Demo video</b></a> ·
+  <a href="https://youtu.be/aiBLAPr_H5s"><b>Demo video</b></a> ·
   <a href="https://ten-seconds.vercy.fun/docs"><b>Docs</b></a> ·
   <a href="#60-second-tour-for-judges"><b>Tour for judges</b></a> ·
   <a href="#see-it"><b>Screenshots</b></a> ·
@@ -45,7 +45,7 @@ checks its own answer and replies on one 160-character screen, before the networ
 Built solo for the **Fireworks Ultra-fast Buildathon, Indie track**.
 
 - Website: https://ten-seconds.vercy.fun
-- Demo video: https://youtu.be/Br2_U4NK2OI (2 minutes 59 seconds)
+- Demo video: https://youtu.be/aiBLAPr_H5s (3 minutes 51 seconds)
 - Docs: https://ten-seconds.vercy.fun/docs
 - USSD: Africa's Talking sandbox code `*384*12016#`
 - Licence: MIT
@@ -58,24 +58,26 @@ Built solo for the **Fireworks Ultra-fast Buildathon, Indie track**.
 ## Demo video
 
 <p align="center">
-  <a href="https://youtu.be/Br2_U4NK2OI"><img src="https://img.youtube.com/vi/Br2_U4NK2OI/maxresdefault.jpg" width="100%" alt="Watch the Ten Seconds demo video on YouTube" /></a>
+  <a href="https://youtu.be/aiBLAPr_H5s"><img src="https://img.youtube.com/vi/aiBLAPr_H5s/maxresdefault.jpg" width="100%" alt="Watch the Ten Seconds demo video on YouTube" /></a>
 </p>
 
-**[Watch it on YouTube](https://youtu.be/Br2_U4NK2OI)**. It runs 2 minutes 59 seconds, narrated by the builder in their own voice. The calls in it
+**[Watch it on YouTube](https://youtu.be/aiBLAPr_H5s)**. It runs 3 minutes 51 seconds, narrated by the builder in their own voice. The calls in it
 are real recordings from the website and from our own Africa's Talking sandbox call.
 
 | Time | What it shows |
 |---|---|
-| [0:00](https://youtu.be/Br2_U4NK2OI?t=0) | The problem: "I sent you money by mistake" |
-| [0:15](https://youtu.be/Br2_U4NK2OI?t=15) | How big it is: fraud figures and who has no mobile internet |
-| [0:34](https://youtu.be/Br2_U4NK2OI?t=34) | USSD's 10-second limit, and why a careful model at normal speed misses it |
-| [0:57](https://youtu.be/Br2_U4NK2OI?t=57) | Ten Seconds in one line |
-| [1:10](https://youtu.be/Br2_U4NK2OI?t=70) | A live call as Titi, in Pidgin, step by step |
-| [1:52](https://youtu.be/Br2_U4NK2OI?t=112) | The race, and 24 timed answers against the 10 s line |
-| [2:15](https://youtu.be/Br2_U4NK2OI?t=135) | Our own call on the Africa's Talking sandbox |
-| [2:23](https://youtu.be/Br2_U4NK2OI?t=143) | The rules kept in plain code |
-| [2:38](https://youtu.be/Br2_U4NK2OI?t=158) | Ngozi: the money really arrived, so it books a reversal |
-| [2:49](https://youtu.be/Br2_U4NK2OI?t=169) | Where to try it |
+| [0:00](https://youtu.be/aiBLAPr_H5s?t=0) | The problem: "I sent you money by mistake" |
+| [0:15](https://youtu.be/aiBLAPr_H5s?t=15) | How big it is: fraud figures and who has no mobile internet |
+| [0:34](https://youtu.be/aiBLAPr_H5s?t=34) | USSD's 10-second limit, and why a careful model at normal speed misses it |
+| [0:57](https://youtu.be/aiBLAPr_H5s?t=57) | Ten Seconds in one line |
+| [1:10](https://youtu.be/aiBLAPr_H5s?t=70) | A live call as Titi, in Pidgin, step by step |
+| [1:52](https://youtu.be/aiBLAPr_H5s?t=112) | The race, and 24 timed answers against the 10 s line |
+| [2:15](https://youtu.be/aiBLAPr_H5s?t=135) | Our own call on the Africa's Talking sandbox |
+| [2:23](https://youtu.be/aiBLAPr_H5s?t=143) | The rules kept in plain code |
+| [2:38](https://youtu.be/aiBLAPr_H5s?t=158) | Ngozi: the money really arrived, so it books a reversal |
+| [2:48](https://youtu.be/aiBLAPr_H5s?t=168) | How it was built: Claude Code through Fireworks Nexus |
+| [3:11](https://youtu.be/aiBLAPr_H5s?t=191) | My favorite feature about Fireworks Nexus, with the measured example |
+| [3:40](https://youtu.be/aiBLAPr_H5s?t=220) | Where to try it |
 
 ## The problem
 
@@ -294,5 +296,5 @@ Development ran in Claude Code through the Fireworks Nexus gateway; the first se
 - **Built with AI.** The planning brief was drafted with Claude. The code was written with Claude Code (Claude Opus 5.5) through Fireworks Nexus, on a Claude subscription.
 - **Benchmark.** [AfriVal](https://github.com/afrival/afrival-study-2026) by Njenga Kariuki (code MIT, tasks CC BY 4.0).
 - **Africa's Talking.** Its USSD sandbox and documentation.
-- **Demo video.** [https://youtu.be/Br2_U4NK2OI](https://youtu.be/Br2_U4NK2OI). Narrated by the builder in their own voice. Motion graphics made with [HyperFrames](https://hyperframes.heygen.com). Music: "Deep Urban" from [Mixkit](https://mixkit.co/free-stock-music/) (Mixkit free licence). Sound effects from the HyperFrames sound kit (Pixabay licence).
+- **Demo video.** [https://youtu.be/aiBLAPr_H5s](https://youtu.be/aiBLAPr_H5s). Narrated by the builder in their own voice. Motion graphics made with [HyperFrames](https://hyperframes.heygen.com). Music: "Deep Urban" from [Mixkit](https://mixkit.co/free-stock-music/) (Mixkit free licence). Sound effects from the HyperFrames sound kit (Pixabay licence).
 - **Licence.** MIT, see [LICENSE](LICENSE).
